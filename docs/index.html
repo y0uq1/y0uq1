@@ -7,37 +7,310 @@
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
 
+  html, body { height: 100%; }
+
   body {
     min-height: 100vh;
+    overflow: hidden;
+    position: relative;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    background: #fafafa;
-    color: #333;
+    padding: 24px;
+
+    /* 雨天类型的背景：深蓝灰，中心略亮，向四周沉下去 */
+    background:
+      radial-gradient(ellipse 120% 80% at 50% 28%,
+        #33465a 0%, #22303e 38%, #141d26 68%, #0a1015 100%);
+
+    color: #e3edf5;
     font-family: -apple-system, BlinkMacSystemFont, "PingFang SC",
                  "Microsoft YaHei", "Helvetica Neue", sans-serif;
     text-align: center;
-    padding: 24px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ---------- 雨丝画布 ---------- */
+  #rain {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  /* ---------- 时隐时现的雨天晕影 ---------- */
+  .glow {
+    position: fixed;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 1;
+    filter: blur(70px);
+    mix-blend-mode: screen;
+    opacity: 0;
+    animation: glowPulse 12s ease-in-out infinite;
+    will-change: opacity;
+  }
+
+  .glow.g1 {
+    width: 46vmax; height: 46vmax;
+    left: -10vmax; top: 4vmax;
+    background: radial-gradient(circle,
+      rgba(96, 158, 214, .55) 0%, rgba(96, 158, 214, 0) 70%);
+    animation-duration: 13s;
+  }
+
+  .glow.g2 {
+    width: 38vmax; height: 38vmax;
+    right: -8vmax; top: 30vmax;
+    background: radial-gradient(circle,
+      rgba(140, 196, 240, .45) 0%, rgba(140, 196, 240, 0) 70%);
+    animation-duration: 17s;
+    animation-delay: -4s;
+  }
+
+  .glow.g3 {
+    width: 52vmax; height: 52vmax;
+    left: 22vmax; bottom: -24vmax;
+    background: radial-gradient(circle,
+      rgba(74, 124, 184, .42) 0%, rgba(74, 124, 184, 0) 70%);
+    animation-duration: 21s;
+    animation-delay: -9s;
+  }
+
+  .glow.g4 {
+    width: 30vmax; height: 30vmax;
+    left: 42vmax; top: -12vmax;
+    background: radial-gradient(circle,
+      rgba(170, 210, 245, .35) 0%, rgba(170, 210, 245, 0) 70%);
+    animation-duration: 15s;
+    animation-delay: -6s;
+  }
+
+  @keyframes glowPulse {
+    0%   { opacity: .05; }
+    22%  { opacity: .70; }
+    40%  { opacity: .12; }
+    58%  { opacity: .82; }
+    76%  { opacity: .25; }
+    100% { opacity: .05; }
+  }
+
+  /* ---------- 暗角，也跟着呼吸 ---------- */
+  .vignette {
+    position: fixed;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    background: radial-gradient(ellipse 90% 85% at 50% 50%,
+      rgba(0, 0, 0, 0) 30%,
+      rgba(4, 8, 12, .35) 65%,
+      rgba(2, 5, 8, .72) 100%);
+    animation: vignettePulse 9s ease-in-out infinite;
+    will-change: opacity;
+  }
+
+  @keyframes vignettePulse {
+    0%, 100% { opacity: .42; }
+    50%      { opacity: .95; }
+  }
+
+  /* ---------- 文字 ---------- */
+  .content {
+    position: relative;
+    z-index: 3;
+    text-shadow: 0 2px 18px rgba(0, 0, 0, .65),
+                 0 0 42px rgba(10, 20, 30, .55);
   }
 
   .line {
     font-size: clamp(20px, 4.5vw, 34px);
-    line-height: 1.9;
-    letter-spacing: 0.06em;
+    line-height: 1.95;
+    letter-spacing: .08em;
+    color: #eaf3fa;
   }
 
   .sign {
-    margin-top: 32px;
+    margin-top: 34px;
     font-size: clamp(14px, 2vw, 18px);
-    color: #999;
-    letter-spacing: 0.12em;
+    letter-spacing: .14em;
+    color: #93a8b8;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, .6);
   }
 </style>
 </head>
 <body>
-  <p class="line">没来得及写页面了</p>
-  <p class="line">先拿这个页面顶着吧</p>
-  <p class="sign">-- y0uq1</p>
+
+  <!-- 雨丝 -->
+  <canvas id="rain"></canvas>
+
+  <!-- 时隐时现的晕影 -->
+  <div class="glow g1"></div>
+  <div class="glow g2"></div>
+  <div class="glow g3"></div>
+  <div class="glow g4"></div>
+
+  <!-- 暗角 -->
+  <div class="vignette"></div>
+
+  <!-- 文字 -->
+  <div class="content">
+    <p class="line">没来得及写页面了</p>
+    <p class="line">先拿这个页面顶着吧</p>
+    <p class="sign">-- y0uq1</p>
+  </div>
+
+<script>
+(function () {
+  'use strict';
+
+  var canvas = document.getElementById('rain');
+  var ctx = canvas.getContext('2d');
+
+  var W = 0, H = 0, dpr = 1;
+  var drops = [];
+  var splashes = [];
+  var MAX_SPLASH = 110;
+
+  /* ---------- 尺寸 ---------- */
+  function resize() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = canvas.clientWidth;
+    H = canvas.clientHeight;
+
+    canvas.width  = Math.round(W * dpr);
+    canvas.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    buildDrops();
+  }
+
+  /* ---------- 雨滴 ---------- */
+  function makeDrop(startRandomY) {
+    // depth: 0 = 远处细小的雨，1 = 近处粗快的雨
+    var depth = Math.random() * Math.random(); // 偏向远处，层次更自然
+    var speed = 260 + depth * 620;
+
+    return {
+      x: Math.random() * (W + 120) - 60,
+      y: startRandomY ? Math.random() * H : -40 - Math.random() * 120,
+      len: 9 + depth * 30,
+      speed: speed,
+      alpha: 0.10 + depth * 0.34,
+      width: 0.6 + depth * 1.25,
+      wind: 0.14 + Math.random() * 0.07   // 斜度（dx / dy）
+    };
+  }
+
+  function buildDrops() {
+    // 按面积计算数量，保证不同屏幕的雨量观感一致
+    var count = Math.max(60, Math.min(420, Math.floor(W * H / 8500)));
+    drops = [];
+    for (var i = 0; i < count; i++) {
+      drops.push(makeDrop(true));
+    }
+    splashes.length = 0;
+  }
+
+  /* ---------- 溅起的水花 ---------- */
+  function spawnSplash(x, y) {
+    if (splashes.length >= MAX_SPLASH) return;
+    splashes.push({
+      x: x,
+      y: y,
+      max: 4 + Math.random() * 9,
+      life: 0,
+      ttl: 0.42 + Math.random() * 0.25
+    });
+  }
+
+  /* ---------- 主循环 ---------- */
+  var last = performance.now();
+
+  function frame(now) {
+    var dt = (now - last) / 1000;
+    last = now;
+    if (dt > 0.06) dt = 0.06;   // 切后台回来时避免瞬移
+
+    ctx.clearRect(0, 0, W, H);
+
+    ctx.lineCap = 'round';
+
+    // 雨丝
+    for (var i = 0; i < drops.length; i++) {
+      var d = drops[i];
+
+      d.y += d.speed * dt;
+      d.x += d.speed * d.wind * dt;
+
+      // 落到画面下方 → 起一朵水花，然后从顶部重新来
+      if (d.y - d.len > H) {
+        if (Math.random() < 0.55) {
+          spawnSplash(d.x, H - Math.random() * 14);
+        }
+        var fresh = makeDrop(false);
+        fresh.x = Math.random() * (W + 120) - 60;
+        drops[i] = fresh;
+        continue;
+      }
+
+      // 横向飘出画面后从左边补回来
+      if (d.x > W + 80) {
+        d.x = -60;
+      }
+
+      ctx.beginPath();
+      ctx.strokeStyle = 'rgba(198, 224, 246, ' + d.alpha.toFixed(3) + ')';
+      ctx.lineWidth = d.width;
+      ctx.moveTo(d.x, d.y);
+      ctx.lineTo(d.x - d.len * d.wind, d.y - d.len);
+      ctx.stroke();
+    }
+
+    // 水花（压扁的椭圆涟漪，逐帧淡出）
+    for (var j = splashes.length - 1; j >= 0; j--) {
+      var s = splashes[j];
+      s.life += dt;
+
+      var t = s.life / s.ttl;
+      if (t >= 1) {
+        splashes.splice(j, 1);
+        continue;
+      }
+
+      var r = s.max * t;
+      ctx.beginPath();
+      ctx.strokeStyle = 'rgba(198, 224, 246, ' + (0.32 * (1 - t)).toFixed(3) + ')';
+      ctx.lineWidth = 1;
+      ctx.ellipse(s.x, s.y, r, r * 0.34, 0, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+
+    requestAnimationFrame(frame);
+  }
+
+  /* ---------- 启动 ---------- */
+  var resizeTimer = null;
+
+  window.addEventListener('resize', function () {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(resize, 150);
+  }, { passive: true });
+
+  window.addEventListener('orientationchange', function () {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(resize, 250);
+  }, { passive: true });
+
+  resize();
+  requestAnimationFrame(function (t) {
+    last = t;
+    frame(t);
+  });
+})();
+</script>
 </body>
 </html>
