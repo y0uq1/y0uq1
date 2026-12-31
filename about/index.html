@@ -1,0 +1,2333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://unpkg.com" crossorigin>
+    <link rel="preconnect" href="https://lib.baomitu.com" crossorigin>
+    <link rel="preconnect" href="https://cdn.staticfile.org" crossorigin>
+
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons&display=swap" rel="stylesheet">
+    <script defer src="https://unpkg.com/sober@2.0.0-alpha.16/dist/sober.min.js"></script>
+    <script defer src="https://unpkg.com/sober@2.0.0-alpha.16/dist/theme.min.js"></script>
+    <script defer src="/js/sober-adapter.js"></script>
+
+    
+        <link rel="stylesheet" href="/fonts/pingfang/pingfang.css">
+    
+
+    
+<link rel="stylesheet" href="/css/style.css">
+
+    
+<link rel="stylesheet" href="/css/color.css">
+
+    
+<link rel="stylesheet" href="/css/sober-adapter.css">
+
+    
+<link rel="stylesheet" href="/css/widgets/index/post-card.css">
+
+    
+<link rel="stylesheet" href="/css/widgets/page-transition.css">
+
+    
+<link rel="stylesheet" href="/css/widgets/loading.css">
+
+    
+<link rel="stylesheet" href="/css/widgets/post-extras.css">
+
+    
+<link rel="stylesheet" href="/css/widgets/banner.css">
+
+    
+<link rel="stylesheet" href="/css/widgets/announcement.css">
+
+    
+<link rel="stylesheet" href="/css/widgets/click-effect.css">
+
+    
+<link rel="stylesheet" href="/css/widgets/spring-festival.css">
+
+
+    
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#8f4c38">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    
+
+    <!-- KaTeX 数学公式 CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" crossorigin="anonymous">
+    <!-- Markdown 增强样式（mark 高亮、数学公式容器） -->
+    <style>
+        mark {
+            background: color-mix(in srgb, var(--s-color-tertiary) 24%, transparent);
+            color: var(--s-color-on-surface);
+            padding: 0.1em 0.3em;
+            border-radius: 4px;
+        }
+        .katex-block {
+            overflow-x: auto;
+            overflow-y: hidden;
+            padding: 12px 0;
+            text-align: center;
+        }
+        .katex-inline {
+            display: inline;
+        }
+        .katex-inline .katex,
+        .katex-block .katex {
+            font-size: 1.1em;
+        }
+        .katex-block .katex {
+            font-size: 1.21em;
+        }
+    </style>
+
+    
+    
+<meta name="generator" content="Hexo 8.1.2"></head>
+<body>
+    <s-page id="materialis-page" class="materialis-page" theme="auto">
+        <div id="md3-loading-overlay" class="md3-loading-overlay" role="status" aria-live="polite" aria-label="页面加载中">
+            <div class="md3-loading-brand">玫瑰的葬礼</div>
+            <s-loading class="materialis-page-loading" variant="contained" aria-hidden="true"></s-loading>
+            <span class="materialis-loading-label">页面加载中</span>
+        </div>
+
+        <s-app-bar size="auto" media="(max-width: 600px)" class="top-app-bar">
+    <s-icon-button slot="nav" class="appbar-menu-button" aria-label="切换导航栏">
+        <material-icon name="menu"></material-icon>
+    </s-icon-button>
+    <div slot="title" class="appbar-title" onclick="window.location.href='/'">
+        玫瑰的葬礼
+    </div>
+
+    <s-nav-adaptive class="appbar-actions" aria-label="页面工具">
+        <s-nav-adaptive-item id="display-mode-trigger" selectable="false">
+            <material-icon slot="icon" name="auto_mode" class="appbar-display-mode-icon"></material-icon>
+            <span slot="text">显示模式</span>
+        </s-nav-adaptive-item>
+        <s-nav-adaptive-item id="search-toggle" selectable="false">
+            <material-icon slot="icon" name="search"></material-icon>
+            <span slot="text">搜索</span>
+        </s-nav-adaptive-item>
+        <s-nav-adaptive-item id="color-picker-trigger" selectable="false">
+            <material-icon slot="icon" name="palette"></material-icon>
+            <span slot="text">动态配色</span>
+        </s-nav-adaptive-item>
+        
+        <s-nav-adaptive-item id="rss-trigger" selectable="false" data-rss-url="/atom.xml">
+            <material-icon slot="icon" name="rss_feed"></material-icon>
+            <span slot="text">RSS Feed</span>
+        </s-nav-adaptive-item>
+        
+        
+        <s-icon-button slot="toggle" aria-label="更多工具">
+            <material-icon name="more_vert"></material-icon>
+        </s-icon-button>
+    </s-nav-adaptive>
+</s-app-bar>
+
+<s-dialog id="search-dialog" class="search-dialog">
+    <div slot="title" class="materialis-dialog-title">搜索</div>
+    <div slot="text" class="search-dialog-content">
+      <div class="search-header">
+        <s-text-field class="search-input" placeholder="搜索文章、标签、分类..." id="search-input">
+            <material-icon name="search" slot="start"></material-icon>
+        </s-text-field>
+        <s-icon-button class="close-btn" id="search-close">
+            <material-icon name="close"></material-icon>
+        </s-icon-button>
+      </div>
+
+      <div class="search-content">
+        <div id="search-results" class="search-results">
+            <div class="search-placeholder">
+                <material-icon name="search"></material-icon>
+                <div>输入关键词开始搜索</div>
+            </div>
+        </div>
+      </div>
+
+      <div class="search-footer">
+        <span class="result-count" id="result-count"></span>
+        <s-button id="search-close-btn">关闭</s-button>
+      </div>
+    </div>
+</s-dialog>
+
+<style>
+.search-dialog {
+    width: min(600px, calc(100vw - 32px));
+    height: min(70vh, 720px);
+}
+
+.search-dialog-content {
+    display: flex;
+    min-height: 0;
+    flex: 1;
+    flex-direction: column;
+}
+
+.search-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 20px 24px 0;
+    margin-bottom: 16px;
+}
+
+.search-input {
+    flex: 1;
+}
+
+.close-btn {
+    margin-left: auto;
+}
+
+.search-content {
+    padding: 0 24px;
+    flex: 1;
+    overflow: hidden;
+}
+
+.search-results {
+    height: 100%;
+    overflow-y: auto;
+}
+
+.search-results::-webkit-scrollbar {
+    width: 6px;
+}
+
+.search-results::-webkit-scrollbar-track {
+    background: var(--s-color-surface-container);
+}
+
+.search-results::-webkit-scrollbar-thumb {
+    background: var(--s-color-outline-variant);
+    border-radius: 3px;
+}
+
+.search-placeholder {
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--s-color-on-surface-variant);
+}
+
+.search-placeholder material-icon {
+    font-size: 48px;
+    margin-bottom: 16px;
+    opacity: 0.5;
+}
+
+.search-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 24px;
+    border-top: 1px solid var(--s-color-outline-variant);
+}
+
+.result-count {
+    font-size: 0.875rem;
+    color: var(--s-color-on-surface-variant);
+}
+
+.search-result-item {
+    padding: 16px;
+    border-radius: 12px;
+    margin-bottom: 8px;
+    border: 1px solid var(--s-color-outline-variant);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    background: var(--s-color-surface);
+}
+
+.search-result-item:hover {
+    background: var(--s-color-surface-container-hover);
+    border-color: var(--s-color-primary);
+    transform: translateY(-2px);
+}
+
+.search-result-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+    color: var(--s-color-on-surface);
+    margin-bottom: 8px;
+}
+
+.search-result-content {
+    color: var(--s-color-on-surface-variant);
+    font-size: 0.875rem;
+    line-height: 1.4;
+    margin-bottom: 8px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.search-result-meta {
+    display: flex;
+    gap: 12px;
+    font-size: 0.75rem;
+    color: var(--s-color-on-surface-variant);
+}
+
+.search-highlight {
+    background: var(--s-color-primary-container);
+    color: var(--s-color-on-primary-container);
+    padding: 1px 4px;
+    border-radius: 4px;
+    font-weight: 600;
+}
+
+.no-results, .search-loading {
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--s-color-on-surface-variant);
+}
+
+@media (max-width: 600px) {
+    .search-dialog {
+        width: 95vw;
+        height: 80vh;
+    }
+    
+    .search-header {
+        padding: 16px 16px 0;
+    }
+    
+    .search-content {
+        padding: 0 16px;
+    }
+    
+    .search-footer {
+        padding: 12px 16px;
+    }
+}
+</style>
+
+<script>
+class HexoSearch {
+    constructor() {
+        this.searchData = null;
+        this.dialog = document.getElementById('search-dialog');
+        this.init();
+    }
+
+    async init() {
+        this.bindEvents();
+        this.preloadSearchData();
+    }
+
+    async preloadSearchData() {
+        try {
+            const response = await fetch('/search.json');
+            this.searchData = await response.json();
+        } catch (error) {
+            console.error('搜索数据加载失败:', error);
+        }
+    }
+
+    bindEvents() {
+        const searchToggle = document.getElementById('search-toggle');
+        const searchInput = document.getElementById('search-input');
+        const searchClose = document.getElementById('search-close');
+        const searchCloseBtn = document.getElementById('search-close-btn');
+
+        searchToggle.addEventListener('click', () => {
+            this.dialog.opened = true;
+            setTimeout(() => searchInput.focus(), 100);
+        });
+
+        const closeDialog = () => {
+            this.dialog.opened = false;
+            searchInput.value = '';
+            this.showPlaceholder();
+        };
+
+        searchClose.addEventListener('click', closeDialog);
+        searchCloseBtn.addEventListener('click', closeDialog);
+
+        searchInput.addEventListener('input', this.debounce((e) => {
+            this.performSearch(e.target.value);
+        }, 300));
+
+        // 键盘快捷键
+        document.addEventListener('keydown', (e) => {
+            if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
+                e.preventDefault();
+                searchToggle.click();
+            }
+        });
+    }
+
+    debounce(func, wait) {
+        let timeout;
+        return (...args) => {
+            clearTimeout(timeout);
+            timeout = setTimeout(() => func(...args), wait);
+        };
+    }
+
+    performSearch(query) {
+        if (!query.trim()) {
+            this.showPlaceholder();
+            return;
+        }
+
+        if (!this.searchData) {
+            this.showError('搜索数据加载中...');
+            return;
+        }
+
+        const results = this.searchPosts(query);
+        this.displayResults(results, query);
+    }
+
+    searchPosts(query) {
+        const keywords = query.toLowerCase().split(' ').filter(k => k);
+        const allItems = [...(this.searchData.posts || []), ...(this.searchData.pages || [])];
+        
+        return allItems
+            .map(item => {
+                let score = 0;
+                const title = item.title || '';
+                const content = item.content || '';
+
+                keywords.forEach(keyword => {
+                    if (title.toLowerCase().includes(keyword)) score += 10;
+                    if (content.toLowerCase().includes(keyword)) score += 2;
+                    if (item.tags?.some(tag => tag.toLowerCase().includes(keyword))) score += 5;
+                    if (item.categories?.some(cat => cat.toLowerCase().includes(keyword))) score += 3;
+                });
+
+                return { ...item, score };
+            })
+            .filter(item => item.score > 0)
+            .sort((a, b) => b.score - a.score)
+            .slice(0, 20);
+    }
+
+    displayResults(results, query) {
+        const container = document.getElementById('search-results');
+        const countElement = document.getElementById('result-count');
+        
+        if (results.length === 0) {
+            container.innerHTML = `
+                <div class="no-results">
+                    <material-icon name="search_off" style="font-size: 48px; margin-bottom: 16px;"></material-icon>
+                    <div>没有找到包含 "${this.escapeHtml(query)}" 的内容</div>
+                </div>
+            `;
+            countElement.textContent = '';
+            return;
+        }
+
+        container.innerHTML = results.map(item => this.createResultItem(item, query)).join('');
+        countElement.textContent = `找到 ${results.length} 个结果`;
+        
+        container.querySelectorAll('.search-result-item').forEach((item, index) => {
+            item.addEventListener('click', () => {
+                window.location.href = results[index].url;
+                this.dialog.opened = false;
+            });
+        });
+    }
+
+    createResultItem(item, query) {
+        const title = item.title || '无标题';
+        const content = item.content || '';
+        const highlightedTitle = this.highlightText(title, query);
+        const excerpt = this.createExcerpt(content, query);
+
+        return `
+            <div class="search-result-item">
+                <div class="search-result-title">
+                    <material-icon name="article" style="font-size: 16px;"></material-icon>
+                    ${highlightedTitle}
+                </div>
+                <div class="search-result-content">${excerpt}</div>
+                <div class="search-result-meta">
+                    ${item.date ? `<span>${item.date}</span>` : ''}
+                </div>
+            </div>
+        `;
+    }
+
+    highlightText(text, query) {
+        let highlighted = this.escapeHtml(text);
+        query.toLowerCase().split(' ').filter(k => k).forEach(keyword => {
+            const regex = new RegExp(`(${this.escapeRegex(keyword)})`, 'gi');
+            highlighted = highlighted.replace(regex, '<span class="search-highlight">$1</span>');
+        });
+        return highlighted;
+    }
+
+    createExcerpt(content, query) {
+        const keywords = query.toLowerCase().split(' ').filter(k => k);
+        let excerpt = this.escapeHtml(content.substring(0, 120));
+        
+        keywords.forEach(keyword => {
+            const regex = new RegExp(`(${this.escapeRegex(keyword)})`, 'gi');
+            excerpt = excerpt.replace(regex, '<span class="search-highlight">$1</span>');
+        });
+
+        return excerpt + (content.length > 120 ? '...' : '');
+    }
+
+    escapeRegex(string) {
+        return string.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    }
+
+    escapeHtml(unsafe) {
+        return unsafe.replace(/[&<>"']/g, m => ({
+            '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;'
+        }[m]));
+    }
+
+    showPlaceholder() {
+        document.getElementById('search-results').innerHTML = `
+            <div class="search-placeholder">
+                <material-icon name="search"></material-icon>
+                <div>输入关键词开始搜索</div>
+            </div>
+        `;
+        document.getElementById('result-count').textContent = '';
+    }
+
+    showError(message) {
+        document.getElementById('search-results').innerHTML = `
+            <div class="no-results">${message}</div>
+        `;
+    }
+}
+
+document.addEventListener('DOMContentLoaded', () => new HexoSearch());
+</script>
+
+<s-dialog id="color-picker-dialog" class="dynamic-color-dialog">
+  <div slot="title" class="materialis-dialog-title">动态配色</div>
+  <div slot="text" class="materialis-dialog-content">
+
+    <!-- 预设颜色网格 -->
+    <div class="color-section">
+      <div class="section-label">推荐配色</div>
+      <div class="preset-colors" id="preset-colors"></div>
+    </div>
+
+    <s-divider class="color-divider"></s-divider>
+
+    <!-- 自定义颜色 -->
+    <div class="color-section">
+      <div class="section-label">自定义颜色</div>
+      <div class="custom-row">
+        <input type="color" id="native-color-picker" class="native-color-picker" value="#8f4c38">
+        <s-text-field type="text" size="small" id="color-hex-input" class="color-hex-input" value="#8f4c38" max-length="7" placeholder="#000000" aria-label="十六进制颜色值"></s-text-field>
+        <s-button id="random-color-btn" variant="tonal">
+          <material-icon slot="start" name="shuffle"></material-icon>
+          随机
+        </s-button>
+      </div>
+    </div>
+
+    <!-- 实时预览 -->
+    <div class="color-preview-card" id="color-preview-card">
+      <div class="preview-label">实时预览</div>
+      <div class="preview-row">
+        <div id="preview-primary" class="preview-swatch preview-swatch-primary"></div>
+        <div id="preview-on-primary" class="preview-swatch preview-swatch-on-primary">Aa</div>
+      </div>
+      <div class="preview-row">
+        <div id="preview-container" class="preview-swatch preview-swatch-container">
+          <span id="preview-on-container">主色容器</span>
+        </div>
+      </div>
+    </div>
+
+    <s-divider class="color-divider"></s-divider>
+
+    <div class="color-section">
+      <s-button id="reset-color-btn" class="materialis-full-width" variant="tonal">
+        <material-icon slot="start" name="refresh"></material-icon>
+        重置为默认配色
+      </s-button>
+    </div>
+
+  </div>
+  <s-button slot="action" id="cancel-color-btn" variant="text">取消</s-button>
+  <s-button slot="action" variant="filled" id="apply-color-btn">
+    <material-icon slot="start" name="check"></material-icon>
+    应用
+  </s-button>
+</s-dialog>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  // MD3 官方推荐基准色
+  const PRESET_COLORS = [
+    '#8f4c38', '#6750a4', '#65558f', '#7d5260',
+    '#006a6a', '#0061a4', '#8b5000', '#5b6100',
+    '#9a471a', '#006874', '#3a6151', '#81531b'
+  ];
+
+  const trigger = document.getElementById('color-picker-trigger');
+  const dialog = document.getElementById('color-picker-dialog');
+  const cancelBtn = document.getElementById('cancel-color-btn');
+  const applyBtn = document.getElementById('apply-color-btn');
+  const nativePicker = document.getElementById('native-color-picker');
+  const hexInput = document.getElementById('color-hex-input');
+  const resetBtn = document.getElementById('reset-color-btn');
+  const randomBtn = document.getElementById('random-color-btn');
+  const presetContainer = document.getElementById('preset-colors');
+  const previewPrimary = document.getElementById('preview-primary');
+  const previewOnPrimary = document.getElementById('preview-on-primary');
+  const previewContainer = document.getElementById('preview-container');
+  const previewOnContainer = document.getElementById('preview-on-container');
+  const previewCard = document.getElementById('color-preview-card');
+
+  let selectedColor = nativePicker.value;
+  const STORAGE_KEY = 'materialis-color-scheme';
+
+  // 生成预设色按钮
+  function renderPresets() {
+    presetContainer.innerHTML = PRESET_COLORS.map((c, i) =>
+      '<s-icon-button class="preset-item" data-color="' + c + '" aria-label="使用 ' + c + ' 配色" style="background:' + c + ';animation-delay:' + (i * 30) + 'ms">' +
+      '<material-icon name="check" class="preset-check"></material-icon></s-icon-button>'
+    ).join('');
+    presetContainer.querySelectorAll('.preset-item').forEach(btn => {
+      btn.addEventListener('click', () => {
+        selectedColor = btn.dataset.color;
+        nativePicker.value = selectedColor;
+        hexInput.value = selectedColor;
+        updatePresetSelected(selectedColor);
+        updatePreview(selectedColor);
+      });
+    });
+  }
+
+  function updatePresetSelected(color) {
+    presetContainer.querySelectorAll('.preset-item').forEach(btn => {
+      btn.classList.toggle('is-selected', btn.dataset.color.toLowerCase() === (color || '').toLowerCase());
+    });
+  }
+
+  function isValidColor(c) {
+    return /^#([A-Fa-f0-9]{6})$/.test(c);
+  }
+
+  function hexToRgb(hex) {
+    return {
+      r: parseInt(hex.slice(1, 3), 16),
+      g: parseInt(hex.slice(3, 5), 16),
+      b: parseInt(hex.slice(5, 7), 16)
+    };
+  }
+
+  function blend(fg, bg, alpha) {
+    return {
+      r: Math.round(fg.r * alpha + bg.r * (1 - alpha)),
+      g: Math.round(fg.g * alpha + bg.g * (1 - alpha)),
+      b: Math.round(fg.b * alpha + bg.b * (1 - alpha))
+    };
+  }
+
+  function rgbStr(c) { return 'rgb(' + c.r + ',' + c.g + ',' + c.b + ')'; }
+
+  // 实时预览：模拟 M3 primary / on-primary / container 配色关系
+  function updatePreview(color) {
+    if (!color || !isValidColor(color)) return;
+    const p = hexToRgb(color);
+    const lum = (0.299 * p.r + 0.587 * p.g + 0.114 * p.b) / 255;
+    const onP = lum > 0.5 ? { r: 0, g: 0, b: 0 } : { r: 255, g: 255, b: 255 };
+    const bg = lum > 0.5 ? { r: 30, g: 26, b: 32 } : { r: 255, g: 251, b: 254 };
+    const container = blend(p, bg, 0.18);
+    const onContainer = blend(p, bg, 0.72);
+
+    previewPrimary.style.backgroundColor = rgbStr(p);
+    previewOnPrimary.style.backgroundColor = rgbStr(p);
+    previewOnPrimary.style.color = rgbStr(onP);
+    previewContainer.style.backgroundColor = rgbStr(container);
+    previewOnContainer.style.color = rgbStr(onContainer);
+
+    // 预览脉冲
+    previewCard.classList.remove('pulse');
+    void previewCard.offsetWidth;
+    previewCard.classList.add('pulse');
+  }
+
+  function applyColorScheme(color) {
+    return window.MaterialisUI.applyColorScheme(color);
+  }
+
+  function removeColorScheme() {
+    return applyColorScheme(window.MaterialisUI.defaultSeed);
+  }
+
+  function saveColorScheme(color) {
+    try {
+      if (color && isValidColor(color)) localStorage.setItem(STORAGE_KEY, color);
+      else localStorage.removeItem(STORAGE_KEY);
+    } catch (e) {}
+  }
+
+  function loadSavedColorScheme() {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved && isValidColor(saved)) {
+        applyColorScheme(saved);
+        nativePicker.value = saved;
+        hexInput.value = saved;
+        selectedColor = saved;
+        updatePresetSelected(saved);
+        updatePreview(saved);
+      }
+    } catch (e) {}
+  }
+
+  // 事件绑定
+  trigger.addEventListener('click', () => {
+    dialog.opened = true;
+    // 触发预设色入场动画
+    presetContainer.classList.remove('anim-ready');
+    void presetContainer.offsetWidth;
+    presetContainer.classList.add('anim-ready');
+  });
+
+  cancelBtn.addEventListener('click', () => { dialog.opened = false; });
+
+  nativePicker.addEventListener('input', () => {
+    selectedColor = nativePicker.value;
+    hexInput.value = selectedColor;
+    updatePresetSelected(selectedColor);
+    updatePreview(selectedColor);
+  });
+
+  hexInput.addEventListener('input', () => {
+    let v = hexInput.value.trim();
+    if (v && !v.startsWith('#')) v = '#' + v;
+    if (isValidColor(v)) {
+      selectedColor = v;
+      nativePicker.value = v;
+      updatePresetSelected(v);
+      updatePreview(v);
+    }
+  });
+
+  applyBtn.addEventListener('click', () => {
+    if (selectedColor && isValidColor(selectedColor)) {
+      applyColorScheme(selectedColor);
+      saveColorScheme(selectedColor);
+      window.MaterialisUI.notify({ message: '配色已应用', duration: 2000, icon: 'palette' });
+      dialog.opened = false;
+    } else {
+      window.MaterialisUI.notify({ message: '请输入有效的颜色值', duration: 2000, type: 'error' });
+    }
+  });
+
+  resetBtn.addEventListener('click', () => {
+    removeColorScheme();
+    saveColorScheme(null);
+    selectedColor = window.MaterialisUI.defaultSeed;
+    nativePicker.value = selectedColor;
+    hexInput.value = selectedColor;
+    updatePresetSelected('');
+    updatePreview(selectedColor);
+    window.MaterialisUI.notify({ message: '配色已重置', duration: 2000, icon: 'refresh' });
+  });
+
+  randomBtn.addEventListener('click', () => {
+    const c = '#' + Math.floor(Math.random() * 16777215).toString(16).padStart(6, '0');
+    selectedColor = c;
+    nativePicker.value = c;
+    hexInput.value = c;
+    updatePresetSelected(c);
+    updatePreview(c);
+  });
+
+  // 初始化
+  renderPresets();
+  loadSavedColorScheme();
+  updatePreview(selectedColor);
+});
+</script>
+
+<style>
+.dynamic-color-dialog {
+    width: 400px;
+    height: min(90vh, 720px);
+}
+
+.dynamic-color-dialog::part(popover) {
+    animation: colorPanelIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes colorPanelIn {
+    from { opacity: 0; transform: scale(0.94) translateY(-10px); }
+    to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.materialis-dialog-title {
+    text-align: center;
+    padding: 22px 24px 4px;
+    font-weight: 600;
+    font-size: 1.15rem;
+}
+
+.materialis-dialog-content {
+    padding: 12px 24px 8px;
+}
+
+.materialis-dialog-actions {
+    padding: 8px 24px 20px;
+    justify-content: flex-end;
+    gap: 12px;
+}
+
+.color-section {
+    margin-bottom: 14px;
+}
+
+.color-section:last-child {
+    margin-bottom: 0;
+}
+
+.section-label {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--s-color-on-surface-variant);
+    margin-bottom: 12px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.color-divider {
+    margin: 14px 0;
+}
+
+/* ===== 预设色网格 ===== */
+.preset-colors {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 10px;
+}
+
+.preset-item {
+    position: relative;
+    aspect-ratio: 1;
+    width: 100%;
+    height: auto;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    padding: 0;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+    opacity: 0;
+    transform: scale(0.5);
+    transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
+}
+
+.anim-ready .preset-item {
+    animation: presetIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+@keyframes presetIn {
+    to { opacity: 1; transform: scale(1); }
+}
+
+.preset-item:hover {
+    transform: translateY(-3px) scale(1.08);
+    box-shadow: 0 6px 14px rgba(0,0,0,0.14);
+}
+
+.preset-item.is-selected {
+    transform: scale(1.05);
+    box-shadow: 0 0 0 3px var(--s-color-primary), 0 4px 10px rgba(0,0,0,0.12);
+}
+
+.preset-check {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    color: #fff;
+    font-size: 20px !important;
+    opacity: 0;
+    transform: scale(0.3) rotate(-20deg);
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    filter: drop-shadow(0 1px 2px rgba(0,0,0,0.3));
+}
+
+.preset-item.is-selected .preset-check {
+    opacity: 1;
+    transform: scale(1) rotate(0);
+}
+
+/* ===== 自定义颜色行 ===== */
+.custom-row {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 10px;
+    align-items: center;
+}
+
+.native-color-picker {
+    width: 52px;
+    height: 44px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    background: transparent;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+    transition: transform 0.2s ease;
+}
+
+.native-color-picker:hover {
+    transform: translateY(-2px);
+}
+
+.native-color-picker::-webkit-color-swatch-wrapper { padding: 0; }
+.native-color-picker::-webkit-color-swatch {
+    border: 1px solid var(--s-color-outline-variant);
+    border-radius: 10px;
+}
+.native-color-picker::-moz-color-swatch {
+    border: 1px solid var(--s-color-outline-variant);
+    border-radius: 10px;
+}
+
+.color-hex-input {
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    --s-text-field-border-radius: 10px;
+    --s-text-field-padding-left: 12px;
+    --s-text-field-padding-right: 12px;
+    font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+    text-transform: lowercase;
+    box-sizing: border-box;
+}
+
+/* ===== 预览卡片 ===== */
+.color-preview-card {
+    background: var(--s-color-surface-container-low);
+    border-radius: 14px;
+    padding: 14px;
+    margin-top: 14px;
+    border: 1px solid color-mix(in srgb, var(--s-color-outline-variant) 30%, transparent);
+    transition: box-shadow 0.3s ease;
+}
+
+.color-preview-card.pulse {
+    animation: previewPulse 0.5s ease;
+}
+
+@keyframes previewPulse {
+    0%   { box-shadow: 0 0 0 0 color-mix(in srgb, var(--s-color-primary) 25%, transparent); }
+    60%  { box-shadow: 0 0 0 10px color-mix(in srgb, var(--s-color-primary) 0%, transparent); }
+    100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--s-color-primary) 0%, transparent); }
+}
+
+.preview-label {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--s-color-on-surface-variant);
+    margin-bottom: 10px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.preview-row {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.preview-row:last-child {
+    margin-bottom: 0;
+}
+
+.preview-swatch {
+    height: 38px;
+    border-radius: 10px;
+    transition: background-color 0.35s cubic-bezier(0.4,0,0.2,1), color 0.35s ease;
+}
+
+.preview-swatch-primary {
+    flex: 0 0 38px;
+    width: 38px;
+}
+
+.preview-swatch-on-primary {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 1rem;
+    letter-spacing: 0.08em;
+}
+
+.preview-swatch-container {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#preview-on-container {
+    font-size: 0.85rem;
+    font-weight: 500;
+    transition: color 0.35s ease;
+}
+
+/* 触发按钮 */
+.color-picker-icon {
+    color: var(--s-color-on-surface-variant);
+    transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), color 0.2s ease;
+}
+
+.color-picker-icon:hover {
+    color: var(--s-color-primary);
+    transform: rotate(-15deg) scale(1.08);
+}
+
+@media (max-width: 600px) {
+    .dynamic-color-dialog { width: 92vw; }
+    .preset-colors { gap: 8px; }
+    .materialis-dialog-content { padding: 12px 18px 8px; }
+}
+</style>
+
+
+
+<s-dialog id="display-mode-dialog" class="display-mode-dialog">
+    <div slot="title" class="materialis-dialog-title">显示模式</div>
+    <div slot="text" class="display-mode-options">
+        <s-button variant="tonal" class="display-mode-option" data-mode="light">
+            <material-icon slot="start" name="light_mode"></material-icon>
+            浅色
+        </s-button>
+        <s-button variant="tonal" class="display-mode-option" data-mode="dark">
+            <material-icon slot="start" name="dark_mode"></material-icon>
+            深色
+        </s-button>
+        <s-button variant="tonal" class="display-mode-option" data-mode="auto">
+            <material-icon slot="start" name="auto_mode"></material-icon>
+            跟随系统
+        </s-button>
+    </div>
+</s-dialog>
+
+<style>
+.appbar-title {
+    cursor: pointer;
+}
+
+.appbar-actions {
+    min-width: 0;
+}
+
+/* 移动端：强制折叠为单个 more_vert 菜单按钮 */
+/* s-nav-adaptive 因 flex-grow:1 占满空间不会自动 collapsed，
+   限制宽度后组件原生 ResizeWatcher 会触发 collapsed 状态，
+   隐藏所有 nav-adaptive-item 并显示 slot=toggle 里的按钮 */
+@media (max-width: 600px) {
+    .appbar-actions {
+        max-width: 40px;
+    }
+}
+
+.display-mode-dialog {
+    width: 320px;
+}
+
+.display-mode-options {
+    display: grid;
+    gap: 8px;
+}
+
+.display-mode-option {
+    display: flex;
+    justify-content: flex-start;
+    width: 100%;
+}
+</style>
+
+        <aside class="sidebar-content" id="site-sidebar" aria-label="站点导航" data-open="true">
+    
+    <div class="sidebar-user-card">
+        
+            <s-avatar class="sidebar-user-avatar">
+                <img class="nofancybox" src="https://blog.yizhixiaozhu.top/images/1.png" alt="y0uq1">
+            </s-avatar>
+        
+        
+            <div class="sidebar-user-name">y0uq1</div>
+        
+        
+            <div class="sidebar-user-slogen">长风破浪会有时，直挂云帆济沧海。</div>
+        
+    </div>
+    
+
+    
+    <div class="sidebar-runtime" data-runtime-start="2023-12-31">
+        <material-icon name="history"></material-icon>
+        <div class="sidebar-runtime-text">
+            <span class="sidebar-runtime-label">Uptime</span>
+            <span class="sidebar-runtime-value" data-runtime-value>…</span>
+        </div>
+    </div>
+    
+
+    <nav class="nav-list">
+        
+            
+                
+                <a
+                    class="nav-item"
+                    href="/"
+                    
+                >
+                    <material-icon name="home"></material-icon>
+                    <span>首页</span>
+                    <s-ripple></s-ripple>
+                </a>
+            
+                
+                <a
+                    class="nav-item"
+                    href="/diary/"
+                    
+                >
+                    <material-icon name="article"></material-icon>
+                    <span>文章归档</span>
+                    <s-ripple></s-ripple>
+                </a>
+            
+                
+                <a
+                    class="nav-item"
+                    href="/categories/"
+                    
+                >
+                    <material-icon name="category"></material-icon>
+                    <span>分类</span>
+                    <s-ripple></s-ripple>
+                </a>
+            
+                
+                <a
+                    class="nav-item"
+                    href="/tags/"
+                    
+                >
+                    <material-icon name="tag"></material-icon>
+                    <span>标签</span>
+                    <s-ripple></s-ripple>
+                </a>
+            
+                
+                <a
+                    class="nav-item is-active"
+                    href="/about/"
+                    aria-current=&#34;page&#34;
+                >
+                    <material-icon name="person"></material-icon>
+                    <span>关于</span>
+                    <s-ripple></s-ripple>
+                </a>
+            
+                
+                <a
+                    class="nav-item"
+                    href="/links/"
+                    
+                >
+                    <material-icon name="link"></material-icon>
+                    <span>友链</span>
+                    <s-ripple></s-ripple>
+                </a>
+            
+                
+                <a
+                    class="nav-item"
+                    href="/shuoshuo/"
+                    
+                >
+                    <material-icon name="chat"></material-icon>
+                    <span>说说</span>
+                    <s-ripple></s-ripple>
+                </a>
+            
+        
+    </nav>
+</aside>
+<button class="sidebar-scrim" id="sidebar-scrim" type="button" aria-label="关闭导航"></button>
+
+
+        
+
+        
+
+        
+
+        
+
+        <main class="main">
+            <div class="page-transition-container">
+                
+
+<style>
+/* ===== 关于页（Material Design 3 Expressive） ===== */
+.about-page {
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 40px 20px 64px;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 28px;
+}
+
+/* s-card 自定义元素在 flex 容器中不会自动撑满，需显式设置宽度 */
+.about-page > s-card,
+.about-page > .about-hero,
+.about-page > .about-section {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* ===== Hero 头部 ===== */
+.about-hero {
+    position: relative;
+    overflow: hidden;
+    border-radius: 32px !important;
+    padding: 64px 40px 52px;
+    text-align: center;
+    background: linear-gradient(135deg,
+        var(--s-color-primary-container) 0%,
+        var(--s-color-secondary-container) 100%);
+    color: var(--s-color-on-primary-container);
+    box-shadow: 0 10px 40px color-mix(in srgb, var(--s-color-primary) 16%, transparent);
+}
+
+.about-hero::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -25%;
+    width: 70%;
+    height: 180%;
+    background: radial-gradient(circle,
+        color-mix(in srgb, var(--s-color-on-primary-container) 16%, transparent) 0%,
+        transparent 65%);
+    pointer-events: none;
+}
+
+.about-hero__deco {
+    position: absolute;
+    top: 22px;
+    right: 26px;
+    font-size: 96px;
+    opacity: 0.16;
+    pointer-events: none;
+    transform: rotate(-12deg);
+}
+
+.about-hero__avatar-wrap {
+    position: relative;
+    width: 132px;
+    height: 132px;
+    margin: 0 auto 24px;
+}
+
+.about-hero__avatar-wrap::before {
+    content: '';
+    position: absolute;
+    inset: -8px;
+    border-radius: 50%;
+    background: conic-gradient(from 0deg,
+        color-mix(in srgb, var(--s-color-primary) 60%, transparent),
+        color-mix(in srgb, var(--s-color-tertiary) 60%, transparent),
+        color-mix(in srgb, var(--s-color-primary) 60%, transparent));
+    opacity: 0.55;
+    filter: blur(6px);
+    animation: about-avatar-spin 12s linear infinite;
+}
+
+.about-hero__avatar-wrap::after {
+    content: '';
+    position: absolute;
+    inset: -3px;
+    border-radius: 50%;
+    border: 3px solid color-mix(in srgb, var(--s-color-surface) 70%, transparent);
+}
+
+.about-hero__avatar {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 50% !important;
+    overflow: hidden;
+    background: var(--s-color-surface-container-high);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+}
+
+.about-hero__avatar img,
+.about-hero__avatar material-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    font-size: 56px;
+    color: var(--s-color-on-surface-variant);
+}
+
+.about-hero__name {
+    margin: 0 0 8px;
+    font-size: 2.5rem;
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    font-family: 'banner', var(--materialis-font-family, inherit);
+}
+
+.about-hero__title {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0 0 18px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--s-color-on-primary-container) 12%, transparent);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    font-size: 0.9rem;
+    font-weight: 500;
+    opacity: 0.92;
+}
+
+.about-hero__title material-icon {
+    font-size: 1.05rem;
+}
+
+.about-hero__desc {
+    max-width: 56ch;
+    margin: 0 auto;
+    font-size: 1rem;
+    line-height: 1.7;
+    opacity: 0.82;
+    overflow-wrap: anywhere;
+}
+
+.about-hero__stats {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 28px;
+}
+
+.about-hero__stat {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 6px;
+    padding: 8px 16px;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--s-color-surface) 50%, transparent);
+    backdrop-filter: blur(10px) saturate(160%);
+    -webkit-backdrop-filter: blur(10px) saturate(160%);
+    color: var(--s-color-on-surface);
+    text-decoration: none;
+    font-size: 0.85rem;
+    transition: transform 0.3s cubic-bezier(0.2, 0, 0, 1), background-color 0.3s ease;
+}
+
+.about-hero__stat:hover {
+    transform: translateY(-2px);
+    background: color-mix(in srgb, var(--s-color-surface) 72%, transparent);
+}
+
+.about-hero__stat-value {
+    font-size: 1.1rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: var(--s-color-primary);
+}
+
+.about-hero__stat-label {
+    opacity: 0.8;
+}
+
+/* ===== 区块通用 ===== */
+.about-section {
+    position: relative;
+    border-radius: 24px !important;
+    overflow: hidden;
+    background: var(--s-color-surface-container) !important;
+    color: var(--s-color-on-surface);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+.about-section__header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 22px 28px 0;
+}
+
+.about-section__icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    border-radius: 12px;
+    background: var(--s-color-primary-container);
+    color: var(--s-color-on-primary-container);
+}
+
+.about-section__icon material-icon {
+    font-size: 22px;
+}
+
+.about-section__title {
+    margin: 0;
+    font-size: 1.3rem;
+    font-weight: 650;
+    letter-spacing: -0.01em;
+}
+
+.about-section__body {
+    padding: 22px 28px 28px;
+}
+
+/* ===== 技能 ===== */
+.about-skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.about-skill {
+    height: 36px;
+    padding: 0 14px;
+    border-radius: 999px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    cursor: default;
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1),
+                box-shadow 0.3s ease;
+    will-change: transform;
+}
+
+.about-skill:hover {
+    transform: translateY(-3px) scale(1.04);
+    box-shadow: 0 6px 16px color-mix(in srgb, var(--s-color-primary) 22%, transparent);
+}
+
+.about-skill:nth-child(4n+1) {
+    background: var(--s-color-primary-container) !important;
+    color: var(--s-color-on-primary-container) !important;
+}
+.about-skill:nth-child(4n+2) {
+    background: var(--s-color-secondary-container) !important;
+    color: var(--s-color-on-secondary-container) !important;
+}
+.about-skill:nth-child(4n+3) {
+    background: var(--s-color-tertiary-container) !important;
+    color: var(--s-color-on-tertiary-container) !important;
+}
+.about-skill:nth-child(4n) {
+    background: var(--s-color-surface-container-high) !important;
+    color: var(--s-color-on-surface) !important;
+}
+
+/* ===== 联系方式 ===== */
+.about-contacts {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 14px;
+}
+
+.about-contact {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px 18px;
+    border-radius: 18px;
+    background: var(--s-color-surface-container-high);
+    color: var(--s-color-on-surface);
+    text-decoration: none;
+    border: 1px solid color-mix(in srgb, var(--s-color-outline-variant) 50%, transparent);
+    transition: transform 0.4s cubic-bezier(0.2, 0, 0, 1),
+                box-shadow 0.4s cubic-bezier(0.2, 0, 0, 1),
+                border-color 0.3s ease,
+                background-color 0.3s ease;
+    will-change: transform;
+}
+
+.about-contact:hover {
+    transform: translateY(-4px);
+    background: var(--s-color-surface-container-highest);
+    border-color: color-mix(in srgb, var(--s-color-primary) 45%, transparent);
+    box-shadow: 0 10px 24px color-mix(in srgb, var(--s-color-primary) 14%, transparent);
+}
+
+.about-contact:active {
+    transform: translateY(-2px) scale(0.99);
+}
+
+.about-contact__icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 46px;
+    height: 46px;
+    flex-shrink: 0;
+    border-radius: 14px;
+    background: linear-gradient(135deg,
+        var(--s-color-primary-container),
+        var(--s-color-secondary-container));
+    color: var(--s-color-on-primary-container);
+    transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.about-contact:hover .about-contact__icon {
+    transform: scale(1.1) rotate(-6deg);
+}
+
+.about-contact__icon material-icon {
+    font-size: 22px;
+}
+
+.about-contact__content {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+    gap: 2px;
+}
+
+.about-contact__name {
+    font-size: 0.95rem;
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+.about-contact__link {
+    font-size: 0.78rem;
+    opacity: 0.68;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.about-contact__arrow {
+    flex-shrink: 0;
+    font-size: 1.2rem;
+    color: var(--s-color-outline);
+    opacity: 0;
+    transform: translateX(-6px);
+    transition: opacity 0.3s ease, transform 0.3s cubic-bezier(0.2, 0, 0, 1);
+}
+
+.about-contact:hover .about-contact__arrow {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+/* ===== 项目 ===== */
+.about-projects {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 18px;
+}
+
+.about-project {
+    display: flex;
+    flex-direction: column;
+    border-radius: 20px;
+    overflow: hidden;
+    background: var(--s-color-surface-container-high);
+    border: 1px solid color-mix(in srgb, var(--s-color-outline-variant) 45%, transparent);
+    transition: transform 0.4s cubic-bezier(0.2, 0, 0, 1),
+                box-shadow 0.4s cubic-bezier(0.2, 0, 0, 1),
+                border-color 0.3s ease;
+    will-change: transform;
+}
+
+.about-project:hover {
+    transform: translateY(-6px);
+    border-color: color-mix(in srgb, var(--s-color-primary) 40%, transparent);
+    box-shadow: 0 14px 32px color-mix(in srgb, var(--s-color-primary) 16%, transparent);
+}
+
+.about-project:active {
+    transform: translateY(-2px) scale(0.99);
+}
+
+.about-project__banner {
+    position: relative;
+    height: 92px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.about-project__banner::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent 40%, rgba(0,0,0,0.08) 100%);
+    pointer-events: none;
+}
+
+.about-project__banner-icon {
+    font-size: 40px;
+    color: var(--s-color-on-primary-container);
+    opacity: 0.92;
+    z-index: 1;
+    transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.about-project:hover .about-project__banner-icon {
+    transform: scale(1.18) rotate(-8deg);
+}
+
+.about-project__banner--primary { background: linear-gradient(135deg, var(--s-color-primary-container), var(--s-color-primary) 130%); }
+.about-project__banner--secondary { background: linear-gradient(135deg, var(--s-color-secondary-container), var(--s-color-secondary) 130%); }
+.about-project__banner--tertiary { background: linear-gradient(135deg, var(--s-color-tertiary-container), var(--s-color-tertiary) 130%); }
+.about-project__banner--surface { background: linear-gradient(135deg, var(--s-color-surface-container-highest), var(--s-color-surface-container-high)); }
+.about-project__banner--surface .about-project__banner-icon { color: var(--s-color-on-surface-variant); }
+
+.about-project__body {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 20px;
+    flex: 1;
+}
+
+.about-project__name {
+    margin: 0;
+    font-size: 1.1rem;
+    font-weight: 650;
+    line-height: 1.3;
+    color: var(--s-color-on-surface);
+    transition: color 0.3s ease;
+}
+
+.about-project:hover .about-project__name {
+    color: var(--s-color-primary);
+}
+
+.about-project__desc {
+    margin: 0;
+    font-size: 0.875rem;
+    line-height: 1.6;
+    color: var(--s-color-on-surface-variant);
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.about-project__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 2px;
+}
+
+.about-project__tag {
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: var(--s-color-surface-container);
+    color: var(--s-color-on-surface-variant);
+    font-size: 0.72rem;
+    font-weight: 500;
+}
+
+.about-project__action {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: auto;
+    padding-top: 10px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--s-color-primary);
+    text-decoration: none;
+}
+
+.about-project__action material-icon {
+    font-size: 1.1rem;
+    transition: transform 0.3s cubic-bezier(0.2, 0, 0, 1);
+}
+
+.about-project:hover .about-project__action material-icon {
+    transform: translateX(4px);
+}
+
+/* ===== 空状态 ===== */
+.about-empty {
+    padding: 24px;
+    text-align: center;
+    color: var(--s-color-on-surface-variant);
+    opacity: 0.7;
+}
+
+/* ===== 入场动画 ===== */
+[data-reveal] {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.6s cubic-bezier(0.05, 0.7, 0.1, 1),
+                transform 0.6s cubic-bezier(0.05, 0.7, 0.1, 1);
+}
+
+[data-reveal].is-revealed {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+[data-reveal-item] {
+    opacity: 0;
+    transform: translateY(18px) scale(0.97);
+    transition: opacity 0.5s cubic-bezier(0.05, 0.7, 0.1, 1),
+                transform 0.5s cubic-bezier(0.05, 0.7, 0.1, 1);
+    transition-delay: calc(var(--i, 0) * 55ms);
+}
+
+.is-revealed [data-reveal-item] {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+.about-hero [data-reveal-item] {
+    transition-delay: calc(var(--i, 0) * 80ms + 100ms);
+}
+
+/* ===== 响应式 ===== */
+@media (max-width: 768px) {
+    .about-page {
+        padding: 28px 16px 48px;
+        gap: 22px;
+    }
+
+    .about-hero {
+        padding: 48px 24px 40px;
+        border-radius: 28px !important;
+    }
+
+    .about-hero__deco {
+        font-size: 72px;
+        top: 16px;
+        right: 18px;
+    }
+
+    .about-hero__avatar-wrap {
+        width: 108px;
+        height: 108px;
+        margin-bottom: 20px;
+    }
+
+    .about-hero__name {
+        font-size: 2rem;
+    }
+
+    .about-hero__desc {
+        font-size: 0.92rem;
+    }
+
+    .about-section__header {
+        padding: 18px 22px 0;
+    }
+
+    .about-section__body {
+        padding: 18px 22px 22px;
+    }
+
+    .about-contacts {
+        grid-template-columns: 1fr;
+    }
+
+    .about-projects {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .about-page {
+        padding: 20px 12px 40px;
+        gap: 18px;
+    }
+
+    .about-hero {
+        padding: 40px 20px 34px;
+    }
+
+    .about-hero__avatar-wrap {
+        width: 96px;
+        height: 96px;
+    }
+
+    .about-hero__name {
+        font-size: 1.75rem;
+    }
+
+    .about-hero__title {
+        font-size: 0.82rem;
+    }
+
+    .about-hero__stats {
+        gap: 8px;
+        margin-top: 22px;
+    }
+
+    .about-hero__stat {
+        padding: 6px 12px;
+        font-size: 0.8rem;
+    }
+
+    .about-section__header {
+        padding: 16px 18px 0;
+    }
+
+    .about-section__body {
+        padding: 16px 18px 18px;
+    }
+
+    .about-section__title {
+        font-size: 1.15rem;
+    }
+
+    .about-contact {
+        padding: 14px;
+        gap: 12px;
+    }
+
+    .about-contact__icon {
+        width: 42px;
+        height: 42px;
+    }
+}
+
+@keyframes about-avatar-spin {
+    to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    [data-reveal],
+    [data-reveal-item],
+    .about-hero__avatar-wrap::before,
+    .about-skill,
+    .about-contact,
+    .about-contact__icon,
+    .about-project,
+    .about-project__banner-icon,
+    .about-project__action material-icon,
+    .about-contact__arrow,
+    .about-hero__stat {
+        transition: none !important;
+        animation: none !important;
+    }
+
+    [data-reveal],
+    [data-reveal-item] {
+        opacity: 1 !important;
+        transform: none !important;
+    }
+}
+</style>
+
+<div class="about-page">
+    <!-- Hero 头部 -->
+    <s-card readonly class="about-hero" data-reveal>
+        <material-icon class="about-hero__deco">auto_awesome</material-icon>
+        <div class="about-hero__avatar-wrap" data-reveal-item style="--i:0">
+            <s-avatar class="about-hero__avatar">
+                
+                    <img src="https://blog.yizhixiaozhu.top/images/1.png" alt="y0uq1" loading="lazy">
+                
+            </s-avatar>
+        </div>
+        <h1 class="about-hero__name" data-reveal-item style="--i:1">y0uq1</h1>
+        
+        
+        <div class="about-hero__stats" data-reveal-item style="--i:4">
+            <a class="about-hero__stat" href="/diary/">
+                <span class="about-hero__stat-value">1</span>
+                <span class="about-hero__stat-label">articles</span>
+            </a>
+            <a class="about-hero__stat" href="/categories/">
+                <span class="about-hero__stat-value">0</span>
+                <span class="about-hero__stat-label">categories</span>
+            </a>
+            <a class="about-hero__stat" href="/tags/">
+                <span class="about-hero__stat-value">0</span>
+                <span class="about-hero__stat-label">tags</span>
+            </a>
+        </div>
+    </s-card>
+
+    <!-- 技能 -->
+    
+
+    <!-- 联系方式 -->
+    
+
+    <!-- 项目展示 -->
+    
+</div>
+
+<script>
+(function () {
+    if (typeof IntersectionObserver === 'undefined') {
+        document.querySelectorAll('[data-reveal], [data-reveal-item]').forEach(function (el) {
+            el.classList.add('is-revealed');
+        });
+        return;
+    }
+
+    var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('is-revealed');
+                observer.unobserve(entry.target);
+            }
+        });
+    }, {
+        threshold: 0.12,
+        rootMargin: '0px 0px -40px 0px'
+    });
+
+    document.querySelectorAll('.about-page [data-reveal]').forEach(function (el) {
+        observer.observe(el);
+    });
+
+    // Hero 首屏立即触发
+    requestAnimationFrame(function () {
+        var hero = document.querySelector('.about-hero[data-reveal]');
+        if (hero) {
+            var rect = hero.getBoundingClientRect();
+            if (rect.top < window.innerHeight && rect.bottom > 0) {
+                hero.classList.add('is-revealed');
+                observer.unobserve(hero);
+            }
+        }
+    });
+})();
+</script>
+
+            </div>
+        </main>
+
+        <s-fab class="back-to-top-fab" id="back-to-top-fab" variant="primary" size="small" aria-label="回到顶部">
+            <material-icon name="arrow_upward"></material-icon>
+        </s-fab>
+
+        
+<s-divider class="footer-divider"></s-divider>
+<footer class="site-footer">
+  <div class="footer-content">
+    
+    <!-- 主要信息区域 -->
+    <div class="footer-main">
+      <!-- 版权信息 -->
+      <div class="copyright">
+        <s-chip readonly variant="assist" class="footer-chip">
+          <material-icon name="copyright" slot="start"></material-icon>
+          &copy; 2026 
+          <a href="/" class="site-link">玫瑰的葬礼</a>
+          
+            · 保留所有权利
+          
+        </s-chip>
+      </div>
+
+      <div class="theme">
+        <s-chip readonly variant="assist" class="footer-chip">
+          <material-icon name="code" slot="start"></material-icon>
+          <a target="_blank" rel="noopener" href="https://github.com/can1425/materialis" class="site-link">Materialis</a>
+        </s-chip>
+      </div>
+
+      <!-- 备案信息 -->
+      
+
+
+
+      <!-- 自定义徽章 -->
+      
+    </div>
+
+  </div>
+</footer>
+
+<style>
+/* 强制底部布局 */
+.site-footer {
+  background: var(--s-color-surface);
+  border-top: 1px solid var(--s-color-outline-variant);
+  margin-top: auto !important;
+  width: 100%;
+  flex-shrink: 0;
+}
+
+.footer-divider {
+  display: block;
+  width: auto;
+}
+
+@media screen and (min-width: 840px) {
+  .site-footer,
+  .footer-divider {
+    margin-left: 312px;
+    transition: margin-left 0.25s var(--s-motion-easing-standard);
+  }
+
+  .site-footer {
+    width: auto;
+  }
+
+  body:not(.sidebar-is-open) .site-footer,
+  body:not(.sidebar-is-open) .footer-divider {
+    margin-left: 0;
+  }
+
+  body:not(.sidebar-is-open) .site-footer {
+    width: auto;
+  }
+}
+
+@media screen and (min-width: 1180px) {
+  body.sidebar-is-open .post-footer,
+  body.sidebar-is-open .post-footer-divider {
+    margin-left: calc(312px + max(20px, calc(50% - 746px)));
+    width: min(calc(100% - 596px), 936px);
+  }
+
+  body:not(.sidebar-is-open) .post-footer,
+  body:not(.sidebar-is-open) .post-footer-divider {
+    margin-left: max(20px, calc(50% - 590px));
+    width: min(calc(100% - 284px), 936px);
+  }
+}
+
+.footer-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1.5rem 1rem;
+}
+
+/* 主要信息区域 */
+.footer-main {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+/* Chip 通用样式 */
+.footer-chip {
+  height: 32px;
+  background: var(--s-color-surface-container);
+  color: var(--s-color-on-surface-variant);
+  transition: all 0.3s ease;
+  font-family: var(--materialis-font-family);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.footer-chip:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* 版权信息 Chip */
+.copyright .footer-chip {
+  background: var(--s-color-primary-container);
+  color: var(--s-color-on-primary-container);
+}
+
+/* 备案信息 Chip */
+.beian-chip {
+  background: var(--s-color-secondary-container);
+  color: var(--s-color-on-secondary-container);
+}
+
+/* 主题信息 Chip */
+.theme-info .footer-chip {
+  color: var(--s-color-primary);
+}
+
+.footer-chip-link,
+.footer-chip-wrap {
+  display: inline-flex;
+  color: inherit;
+  text-decoration: none;
+}
+
+/* 链接样式 */
+.site-link {
+  color: inherit;
+  text-decoration: none;
+  font-weight: 500;
+  margin: 0 2px;
+  vertical-align: middle;
+}
+
+.site-link:hover {
+  text-decoration: underline;
+}
+
+.tech-link {
+  color: inherit;
+  text-decoration: none;
+  font-weight: 500;
+  margin: 0 2px;
+  vertical-align: middle;
+}
+
+.tech-link:hover {
+  text-decoration: underline;
+}
+
+/* 备案信息 */
+.beian-info {
+  display: flex;
+  gap: 0.5rem;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 自定义徽章 */
+.custom-badges {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.custom-badge {
+  cursor: pointer;
+}
+
+/* 响应式设计 */
+@media (max-width: 1024px) {
+  .footer-main {
+    justify-content: center;
+    gap: 1rem;
+  }
+  
+  .custom-badges {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 768px) {
+  .footer-content {
+    padding: 1rem;
+  }
+  
+  .footer-main {
+    flex-direction: column;
+    text-align: center;
+    gap: 0.75rem;
+  }
+  
+  .custom-badges {
+    justify-content: center;
+  }
+  
+  .beian-info {
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .footer-chip {
+    text-align: center;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .footer-content {
+    padding: 0.75rem;
+  }
+  
+  .footer-chip {
+    height: 28px;
+    font-size: 0.875rem;
+  }
+  
+  .custom-badges,
+  .beian-info {
+    width: 100%;
+  }
+}
+</style>
+
+        
+
+
+        
+
+        
+
+        
+    </s-page>
+
+    <script type="module" src="/js/loading.js"></script>
+    <script defer src="/js/widgets/appbar.js"></script>
+    
+    <script defer src="/js/widgets/site-runtime.js"></script>
+    
+    
+    <script>
+    (function () {
+        if (!('serviceWorker' in navigator)) return;
+        window.addEventListener('load', function () {
+            navigator.serviceWorker.register('/sw.js').catch(function (error) {
+                console.warn('Service Worker 注册失败:', error);
+            });
+        });
+    })();
+    </script>
+    
+    
+    
+    <script>
+    window.CLICK_EFFECT_CONFIG = {
+        enable: true,
+        mode: 'ripple',
+        size: 120,
+        color: ''
+    };
+    </script>
+    <script defer src="/js/widgets/click-effect.js"></script>
+        <script defer src="/js/page-transition.js"></script>
+    <script>
+    (function () {
+        var fab = document.getElementById('back-to-top-fab');
+        if (!fab) return;
+        var ticking = false;
+        function update() {
+            var scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+            fab.classList.toggle('is-visible', scrollTop > 300);
+            ticking = false;
+        }
+        window.addEventListener('scroll', function () {
+            if (!ticking) { window.requestAnimationFrame(update); ticking = true; }
+        }, { passive: true });
+        fab.addEventListener('click', function () {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+        update();
+    })();
+
+    // ===== 阅读进度条 =====
+    (function () {
+        var fill = document.getElementById('reading-progress-fill');
+        if (!fill) return;
+        var ticking = false;
+
+        function updateProgress() {
+            var scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+            var scrollHeight = document.documentElement.scrollHeight - window.innerHeight;
+            var progress = scrollHeight > 0 ? (scrollTop / scrollHeight) * 100 : 0;
+            progress = Math.max(0, Math.min(100, progress));
+            fill.style.width = progress + '%';
+            ticking = false;
+        }
+
+        window.addEventListener('scroll', function () {
+            if (!ticking) { window.requestAnimationFrame(updateProgress); ticking = true; }
+        }, { passive: true });
+        window.addEventListener('resize', function () {
+            if (!ticking) { window.requestAnimationFrame(updateProgress); ticking = true; }
+        }, { passive: true });
+        updateProgress();
+    })();
+    </script>
+
+    
+
+    
+    <script>
+    (function () {
+        var today = new Date();
+        var todayStr = (today.getMonth() + 1) + '.' + today.getDate();
+        var memorialDays = (JSON.parse('["7.7","9.18","12.13"]') || [])
+            .map(function (d) { return String(d).trim(); });
+        if (memorialDays.indexOf(todayStr) !== -1) document.documentElement.classList.add('memorial-day');
+    })();
+    </script>
+    
+
+    <script>
+    console.log(`
+███╗   ███╗ █████╗ ████████╗███████╗██████╗ ██╗ █████╗ ██╗     ██╗███████╗
+████╗ ████║██╔══██╗╚══██╔══╝██╔════╝██╔══██╗██║██╔══██╗██║     ██║██╔════╝
+██╔████╔██║███████║   ██║   █████╗  ██████╔╝██║███████║██║     ██║███████╗
+██║╚██╔╝██║██╔══██║   ██║   ██╔══╝  ██╔══██╗██║██╔══██║██║     ██║╚════██║
+██║ ╚═╝ ██║██║  ██║   ██║   ███████╗██║  ██║██║██║  ██║███████╗██║███████║
+╚═╝     ╚═╝╚═╝  ╚═╝   ╚═╝   ╚══════╝╚═╝  ╚═╝╚═╝╚═╝  ╚═╝╚══════╝╚═╝╚══════╝
+`);
+
+    // ===== KaTeX 数学渲染（按需加载） =====
+    (function () {
+        var inlines = document.querySelectorAll('.katex-inline');
+        var blocks  = document.querySelectorAll('.katex-block');
+        if (inlines.length === 0 && blocks.length === 0) return;
+
+        var script = document.createElement('script');
+        script.src = 'https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js';
+        script.onload = function () {
+            // 渲染行内公式
+            for (var i = 0; i < inlines.length; i++) {
+                var el = inlines[i];
+                var tex = el.textContent || el.innerText;
+                try {
+                    katex.render(tex, el, { throwOnError: false, displayMode: false });
+                } catch (e) {
+                    el.textContent = tex;
+                }
+            }
+            // 渲染块级公式
+            for (var j = 0; j < blocks.length; j++) {
+                var el2 = blocks[j];
+                var tex2 = el2.textContent || el2.innerText;
+                try {
+                    katex.render(tex2, el2, { throwOnError: false, displayMode: true });
+                } catch (e) {
+                    el2.textContent = tex2;
+                }
+            }
+        };
+        document.head.appendChild(script);
+    })();
+    </script>
+</body>
+</html>

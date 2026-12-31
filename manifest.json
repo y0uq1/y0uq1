@@ -1,0 +1,12 @@
+{
+  "name": "Materialis Blog",
+  "short_name": "Materialis",
+  "description": "基于 Hexo 与 Material Design 3 的博客",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#ffffff",
+  "theme_color": "#8f4c38",
+  "lang": "en"
+}

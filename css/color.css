@@ -1,0 +1,48 @@
+:root {
+    --materialis-default-seed: #8f4c38;
+    --s-color-surface-container-hover: color-mix(in srgb, var(--s-color-surface-container-high) 72%, var(--s-color-primary) 8%);
+    --s-color-on-surface-container-low: var(--s-color-on-surface-variant);
+    --s-shape-corner-small: 8px;
+    --s-shape-corner-medium: 12px;
+    --s-shape-corner-large: 16px;
+}
+
+body,
+s-page {
+    color: var(--s-color-on-background);
+    background: var(--s-color-background);
+}
+
+.post-card-title {
+    background-color: var(--s-color-surface-container-low);
+}
+
+.post-card-title-text {
+    color: var(--s-color-on-surface-container-low);
+}
+
+.article-title {
+    color: var(--s-color-primary);
+}
+
+.article-card,
+.post-card-wide {
+    background-color: var(--s-color-surface-container-low);
+}
+
+.banner-title {
+    background-color: var(--s-color-primary);
+}
+
+.banner-title-text1,
+.banner-title-text2 {
+    color: var(--s-color-on-primary);
+}
+
+.article-content {
+    color: var(--s-color-on-surface);
+}
+
+.memorial-day {
+    filter: grayscale(100%);
+}
