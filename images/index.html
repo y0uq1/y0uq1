@@ -1,0 +1,2975 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://unpkg.com" crossorigin>
+    <link rel="preconnect" href="https://lib.baomitu.com" crossorigin>
+    <link rel="preconnect" href="https://cdn.staticfile.org" crossorigin>
+
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons&display=swap" rel="stylesheet">
+    <script defer src="https://unpkg.com/sober@2.0.0-alpha.16/dist/sober.min.js"></script>
+    <script defer src="https://unpkg.com/sober@2.0.0-alpha.16/dist/theme.min.js"></script>
+    <script defer src="/js/sober-adapter.js"></script>
+
+    
+        <link rel="stylesheet" href="/fonts/pingfang/pingfang.css">
+    
+
+    
+<link rel="stylesheet" href="/css/style.css">
+
+    
+<link rel="stylesheet" href="/css/color.css">
+
+    
+<link rel="stylesheet" href="/css/sober-adapter.css">
+
+    
+<link rel="stylesheet" href="/css/widgets/index/post-card.css">
+
+    
+<link rel="stylesheet" href="/css/widgets/page-transition.css">
+
+    
+<link rel="stylesheet" href="/css/widgets/loading.css">
+
+    
+<link rel="stylesheet" href="/css/widgets/post-extras.css">
+
+    
+<link rel="stylesheet" href="/css/widgets/banner.css">
+
+    
+<link rel="stylesheet" href="/css/widgets/announcement.css">
+
+    
+<link rel="stylesheet" href="/css/widgets/click-effect.css">
+
+    
+<link rel="stylesheet" href="/css/widgets/spring-festival.css">
+
+
+    
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#8f4c38">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    
+
+    <!-- KaTeX 数学公式 CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" crossorigin="anonymous">
+    <!-- Markdown 增强样式（mark 高亮、数学公式容器） -->
+    <style>
+        mark {
+            background: color-mix(in srgb, var(--s-color-tertiary) 24%, transparent);
+            color: var(--s-color-on-surface);
+            padding: 0.1em 0.3em;
+            border-radius: 4px;
+        }
+        .katex-block {
+            overflow-x: auto;
+            overflow-y: hidden;
+            padding: 12px 0;
+            text-align: center;
+        }
+        .katex-inline {
+            display: inline;
+        }
+        .katex-inline .katex,
+        .katex-block .katex {
+            font-size: 1.1em;
+        }
+        .katex-block .katex {
+            font-size: 1.21em;
+        }
+    </style>
+
+    
+    
+<meta name="generator" content="Hexo 8.1.2"><link rel="alternate" href="/atom.xml" title="玫瑰的葬礼" type="application/atom+xml">
+</head>
+<body>
+    <s-page id="materialis-page" class="materialis-page" theme="auto">
+        <div id="md3-loading-overlay" class="md3-loading-overlay" role="status" aria-live="polite" aria-label="页面加载中">
+            <div class="md3-loading-brand">玫瑰的葬礼</div>
+            <s-loading class="materialis-page-loading" variant="contained" aria-hidden="true"></s-loading>
+            <span class="materialis-loading-label">页面加载中</span>
+        </div>
+
+        <s-app-bar size="auto" media="(max-width: 600px)" class="top-app-bar">
+    <s-icon-button slot="nav" class="appbar-menu-button" aria-label="切换导航栏">
+        <material-icon name="menu"></material-icon>
+    </s-icon-button>
+    <div slot="title" class="appbar-title" onclick="window.location.href='/'">
+        玫瑰的葬礼
+    </div>
+
+    <s-nav-adaptive class="appbar-actions" aria-label="页面工具">
+        <s-nav-adaptive-item id="display-mode-trigger" selectable="false">
+            <material-icon slot="icon" name="auto_mode" class="appbar-display-mode-icon"></material-icon>
+            <span slot="text">显示模式</span>
+        </s-nav-adaptive-item>
+        <s-nav-adaptive-item id="search-toggle" selectable="false">
+            <material-icon slot="icon" name="search"></material-icon>
+            <span slot="text">搜索</span>
+        </s-nav-adaptive-item>
+        <s-nav-adaptive-item id="color-picker-trigger" selectable="false">
+            <material-icon slot="icon" name="palette"></material-icon>
+            <span slot="text">动态配色</span>
+        </s-nav-adaptive-item>
+        
+        <s-nav-adaptive-item id="rss-trigger" selectable="false" data-rss-url="/atom.xml">
+            <material-icon slot="icon" name="rss_feed"></material-icon>
+            <span slot="text">RSS 订阅</span>
+        </s-nav-adaptive-item>
+        
+        
+        <s-icon-button slot="toggle" aria-label="更多工具">
+            <material-icon name="more_vert"></material-icon>
+        </s-icon-button>
+    </s-nav-adaptive>
+</s-app-bar>
+
+<s-dialog id="search-dialog" class="search-dialog">
+    <div slot="title" class="materialis-dialog-title">搜索</div>
+    <div slot="text" class="search-dialog-content">
+      <div class="search-header">
+        <s-text-field class="search-input" placeholder="搜索文章、标签、分类..." id="search-input">
+            <material-icon name="search" slot="start"></material-icon>
+        </s-text-field>
+        <s-icon-button class="close-btn" id="search-close">
+            <material-icon name="close"></material-icon>
+        </s-icon-button>
+      </div>
+
+      <div class="search-content">
+        <div id="search-results" class="search-results">
+            <div class="search-placeholder">
+                <material-icon name="search"></material-icon>
+                <div>输入关键词开始搜索</div>
+            </div>
+        </div>
+      </div>
+
+      <div class="search-footer">
+        <span class="result-count" id="result-count"></span>
+        <s-button id="search-close-btn">关闭</s-button>
+      </div>
+    </div>
+</s-dialog>
+
+<style>
+.search-dialog {
+    width: min(600px, calc(100vw - 32px));
+    height: min(70vh, 720px);
+}
+
+.search-dialog-content {
+    display: flex;
+    min-height: 0;
+    flex: 1;
+    flex-direction: column;
+}
+
+.search-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 20px 24px 0;
+    margin-bottom: 16px;
+}
+
+.search-input {
+    flex: 1;
+}
+
+.close-btn {
+    margin-left: auto;
+}
+
+.search-content {
+    padding: 0 24px;
+    flex: 1;
+    overflow: hidden;
+}
+
+.search-results {
+    height: 100%;
+    overflow-y: auto;
+}
+
+.search-results::-webkit-scrollbar {
+    width: 6px;
+}
+
+.search-results::-webkit-scrollbar-track {
+    background: var(--s-color-surface-container);
+}
+
+.search-results::-webkit-scrollbar-thumb {
+    background: var(--s-color-outline-variant);
+    border-radius: 3px;
+}
+
+.search-placeholder {
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--s-color-on-surface-variant);
+}
+
+.search-placeholder material-icon {
+    font-size: 48px;
+    margin-bottom: 16px;
+    opacity: 0.5;
+}
+
+.search-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 24px;
+    border-top: 1px solid var(--s-color-outline-variant);
+}
+
+.result-count {
+    font-size: 0.875rem;
+    color: var(--s-color-on-surface-variant);
+}
+
+.search-result-item {
+    padding: 16px;
+    border-radius: 12px;
+    margin-bottom: 8px;
+    border: 1px solid var(--s-color-outline-variant);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    background: var(--s-color-surface);
+}
+
+.search-result-item:hover {
+    background: var(--s-color-surface-container-hover);
+    border-color: var(--s-color-primary);
+    transform: translateY(-2px);
+}
+
+.search-result-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+    color: var(--s-color-on-surface);
+    margin-bottom: 8px;
+}
+
+.search-result-content {
+    color: var(--s-color-on-surface-variant);
+    font-size: 0.875rem;
+    line-height: 1.4;
+    margin-bottom: 8px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.search-result-meta {
+    display: flex;
+    gap: 12px;
+    font-size: 0.75rem;
+    color: var(--s-color-on-surface-variant);
+}
+
+.search-highlight {
+    background: var(--s-color-primary-container);
+    color: var(--s-color-on-primary-container);
+    padding: 1px 4px;
+    border-radius: 4px;
+    font-weight: 600;
+}
+
+.no-results, .search-loading {
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--s-color-on-surface-variant);
+}
+
+@media (max-width: 600px) {
+    .search-dialog {
+        width: 95vw;
+        height: 80vh;
+    }
+    
+    .search-header {
+        padding: 16px 16px 0;
+    }
+    
+    .search-content {
+        padding: 0 16px;
+    }
+    
+    .search-footer {
+        padding: 12px 16px;
+    }
+}
+</style>
+
+<script>
+class HexoSearch {
+    constructor() {
+        this.searchData = null;
+        this.dialog = document.getElementById('search-dialog');
+        this.init();
+    }
+
+    async init() {
+        this.bindEvents();
+        this.preloadSearchData();
+    }
+
+    async preloadSearchData() {
+        try {
+            const response = await fetch('/search.json');
+            this.searchData = await response.json();
+        } catch (error) {
+            console.error('搜索数据加载失败:', error);
+        }
+    }
+
+    bindEvents() {
+        const searchToggle = document.getElementById('search-toggle');
+        const searchInput = document.getElementById('search-input');
+        const searchClose = document.getElementById('search-close');
+        const searchCloseBtn = document.getElementById('search-close-btn');
+
+        searchToggle.addEventListener('click', () => {
+            this.dialog.opened = true;
+            setTimeout(() => searchInput.focus(), 100);
+        });
+
+        const closeDialog = () => {
+            this.dialog.opened = false;
+            searchInput.value = '';
+            this.showPlaceholder();
+        };
+
+        searchClose.addEventListener('click', closeDialog);
+        searchCloseBtn.addEventListener('click', closeDialog);
+
+        searchInput.addEventListener('input', this.debounce((e) => {
+            this.performSearch(e.target.value);
+        }, 300));
+
+        // 键盘快捷键
+        document.addEventListener('keydown', (e) => {
+            if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
+                e.preventDefault();
+                searchToggle.click();
+            }
+        });
+    }
+
+    debounce(func, wait) {
+        let timeout;
+        return (...args) => {
+            clearTimeout(timeout);
+            timeout = setTimeout(() => func(...args), wait);
+        };
+    }
+
+    performSearch(query) {
+        if (!query.trim()) {
+            this.showPlaceholder();
+            return;
+        }
+
+        if (!this.searchData) {
+            this.showError('搜索数据加载中...');
+            return;
+        }
+
+        const results = this.searchPosts(query);
+        this.displayResults(results, query);
+    }
+
+    searchPosts(query) {
+        const keywords = query.toLowerCase().split(' ').filter(k => k);
+        const allItems = [...(this.searchData.posts || []), ...(this.searchData.pages || [])];
+        
+        return allItems
+            .map(item => {
+                let score = 0;
+                const title = item.title || '';
+                const content = item.content || '';
+
+                keywords.forEach(keyword => {
+                    if (title.toLowerCase().includes(keyword)) score += 10;
+                    if (content.toLowerCase().includes(keyword)) score += 2;
+                    if (item.tags?.some(tag => tag.toLowerCase().includes(keyword))) score += 5;
+                    if (item.categories?.some(cat => cat.toLowerCase().includes(keyword))) score += 3;
+                });
+
+                return { ...item, score };
+            })
+            .filter(item => item.score > 0)
+            .sort((a, b) => b.score - a.score)
+            .slice(0, 20);
+    }
+
+    displayResults(results, query) {
+        const container = document.getElementById('search-results');
+        const countElement = document.getElementById('result-count');
+        
+        if (results.length === 0) {
+            container.innerHTML = `
+                <div class="no-results">
+                    <material-icon name="search_off" style="font-size: 48px; margin-bottom: 16px;"></material-icon>
+                    <div>没有找到包含 "${this.escapeHtml(query)}" 的内容</div>
+                </div>
+            `;
+            countElement.textContent = '';
+            return;
+        }
+
+        container.innerHTML = results.map(item => this.createResultItem(item, query)).join('');
+        countElement.textContent = `找到 ${results.length} 个结果`;
+        
+        container.querySelectorAll('.search-result-item').forEach((item, index) => {
+            item.addEventListener('click', () => {
+                window.location.href = results[index].url;
+                this.dialog.opened = false;
+            });
+        });
+    }
+
+    createResultItem(item, query) {
+        const title = item.title || '无标题';
+        const content = item.content || '';
+        const highlightedTitle = this.highlightText(title, query);
+        const excerpt = this.createExcerpt(content, query);
+
+        return `
+            <div class="search-result-item">
+                <div class="search-result-title">
+                    <material-icon name="article" style="font-size: 16px;"></material-icon>
+                    ${highlightedTitle}
+                </div>
+                <div class="search-result-content">${excerpt}</div>
+                <div class="search-result-meta">
+                    ${item.date ? `<span>${item.date}</span>` : ''}
+                </div>
+            </div>
+        `;
+    }
+
+    highlightText(text, query) {
+        let highlighted = this.escapeHtml(text);
+        query.toLowerCase().split(' ').filter(k => k).forEach(keyword => {
+            const regex = new RegExp(`(${this.escapeRegex(keyword)})`, 'gi');
+            highlighted = highlighted.replace(regex, '<span class="search-highlight">$1</span>');
+        });
+        return highlighted;
+    }
+
+    createExcerpt(content, query) {
+        const keywords = query.toLowerCase().split(' ').filter(k => k);
+        let excerpt = this.escapeHtml(content.substring(0, 120));
+        
+        keywords.forEach(keyword => {
+            const regex = new RegExp(`(${this.escapeRegex(keyword)})`, 'gi');
+            excerpt = excerpt.replace(regex, '<span class="search-highlight">$1</span>');
+        });
+
+        return excerpt + (content.length > 120 ? '...' : '');
+    }
+
+    escapeRegex(string) {
+        return string.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    }
+
+    escapeHtml(unsafe) {
+        return unsafe.replace(/[&<>"']/g, m => ({
+            '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;'
+        }[m]));
+    }
+
+    showPlaceholder() {
+        document.getElementById('search-results').innerHTML = `
+            <div class="search-placeholder">
+                <material-icon name="search"></material-icon>
+                <div>输入关键词开始搜索</div>
+            </div>
+        `;
+        document.getElementById('result-count').textContent = '';
+    }
+
+    showError(message) {
+        document.getElementById('search-results').innerHTML = `
+            <div class="no-results">${message}</div>
+        `;
+    }
+}
+
+document.addEventListener('DOMContentLoaded', () => new HexoSearch());
+</script>
+
+<s-dialog id="color-picker-dialog" class="dynamic-color-dialog">
+  <div slot="title" class="materialis-dialog-title">动态配色</div>
+  <div slot="text" class="materialis-dialog-content">
+
+    <!-- 预设颜色网格 -->
+    <div class="color-section">
+      <div class="section-label">推荐配色</div>
+      <div class="preset-colors" id="preset-colors"></div>
+    </div>
+
+    <s-divider class="color-divider"></s-divider>
+
+    <!-- 自定义颜色 -->
+    <div class="color-section">
+      <div class="section-label">自定义颜色</div>
+      <div class="custom-row">
+        <input type="color" id="native-color-picker" class="native-color-picker" value="#8f4c38">
+        <s-text-field type="text" size="small" id="color-hex-input" class="color-hex-input" value="#8f4c38" max-length="7" placeholder="#000000" aria-label="十六进制颜色值"></s-text-field>
+        <s-button id="random-color-btn" variant="tonal">
+          <material-icon slot="start" name="shuffle"></material-icon>
+          随机
+        </s-button>
+      </div>
+    </div>
+
+    <!-- 实时预览 -->
+    <div class="color-preview-card" id="color-preview-card">
+      <div class="preview-label">实时预览</div>
+      <div class="preview-row">
+        <div id="preview-primary" class="preview-swatch preview-swatch-primary"></div>
+        <div id="preview-on-primary" class="preview-swatch preview-swatch-on-primary">Aa</div>
+      </div>
+      <div class="preview-row">
+        <div id="preview-container" class="preview-swatch preview-swatch-container">
+          <span id="preview-on-container">主色容器</span>
+        </div>
+      </div>
+    </div>
+
+    <s-divider class="color-divider"></s-divider>
+
+    <div class="color-section">
+      <s-button id="reset-color-btn" class="materialis-full-width" variant="tonal">
+        <material-icon slot="start" name="refresh"></material-icon>
+        重置为默认配色
+      </s-button>
+    </div>
+
+  </div>
+  <s-button slot="action" id="cancel-color-btn" variant="text">取消</s-button>
+  <s-button slot="action" variant="filled" id="apply-color-btn">
+    <material-icon slot="start" name="check"></material-icon>
+    应用
+  </s-button>
+</s-dialog>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  // MD3 官方推荐基准色
+  const PRESET_COLORS = [
+    '#8f4c38', '#6750a4', '#65558f', '#7d5260',
+    '#006a6a', '#0061a4', '#8b5000', '#5b6100',
+    '#9a471a', '#006874', '#3a6151', '#81531b'
+  ];
+
+  const trigger = document.getElementById('color-picker-trigger');
+  const dialog = document.getElementById('color-picker-dialog');
+  const cancelBtn = document.getElementById('cancel-color-btn');
+  const applyBtn = document.getElementById('apply-color-btn');
+  const nativePicker = document.getElementById('native-color-picker');
+  const hexInput = document.getElementById('color-hex-input');
+  const resetBtn = document.getElementById('reset-color-btn');
+  const randomBtn = document.getElementById('random-color-btn');
+  const presetContainer = document.getElementById('preset-colors');
+  const previewPrimary = document.getElementById('preview-primary');
+  const previewOnPrimary = document.getElementById('preview-on-primary');
+  const previewContainer = document.getElementById('preview-container');
+  const previewOnContainer = document.getElementById('preview-on-container');
+  const previewCard = document.getElementById('color-preview-card');
+
+  let selectedColor = nativePicker.value;
+  const STORAGE_KEY = 'materialis-color-scheme';
+
+  // 生成预设色按钮
+  function renderPresets() {
+    presetContainer.innerHTML = PRESET_COLORS.map((c, i) =>
+      '<s-icon-button class="preset-item" data-color="' + c + '" aria-label="使用 ' + c + ' 配色" style="background:' + c + ';animation-delay:' + (i * 30) + 'ms">' +
+      '<material-icon name="check" class="preset-check"></material-icon></s-icon-button>'
+    ).join('');
+    presetContainer.querySelectorAll('.preset-item').forEach(btn => {
+      btn.addEventListener('click', () => {
+        selectedColor = btn.dataset.color;
+        nativePicker.value = selectedColor;
+        hexInput.value = selectedColor;
+        updatePresetSelected(selectedColor);
+        updatePreview(selectedColor);
+      });
+    });
+  }
+
+  function updatePresetSelected(color) {
+    presetContainer.querySelectorAll('.preset-item').forEach(btn => {
+      btn.classList.toggle('is-selected', btn.dataset.color.toLowerCase() === (color || '').toLowerCase());
+    });
+  }
+
+  function isValidColor(c) {
+    return /^#([A-Fa-f0-9]{6})$/.test(c);
+  }
+
+  function hexToRgb(hex) {
+    return {
+      r: parseInt(hex.slice(1, 3), 16),
+      g: parseInt(hex.slice(3, 5), 16),
+      b: parseInt(hex.slice(5, 7), 16)
+    };
+  }
+
+  function blend(fg, bg, alpha) {
+    return {
+      r: Math.round(fg.r * alpha + bg.r * (1 - alpha)),
+      g: Math.round(fg.g * alpha + bg.g * (1 - alpha)),
+      b: Math.round(fg.b * alpha + bg.b * (1 - alpha))
+    };
+  }
+
+  function rgbStr(c) { return 'rgb(' + c.r + ',' + c.g + ',' + c.b + ')'; }
+
+  // 实时预览：模拟 M3 primary / on-primary / container 配色关系
+  function updatePreview(color) {
+    if (!color || !isValidColor(color)) return;
+    const p = hexToRgb(color);
+    const lum = (0.299 * p.r + 0.587 * p.g + 0.114 * p.b) / 255;
+    const onP = lum > 0.5 ? { r: 0, g: 0, b: 0 } : { r: 255, g: 255, b: 255 };
+    const bg = lum > 0.5 ? { r: 30, g: 26, b: 32 } : { r: 255, g: 251, b: 254 };
+    const container = blend(p, bg, 0.18);
+    const onContainer = blend(p, bg, 0.72);
+
+    previewPrimary.style.backgroundColor = rgbStr(p);
+    previewOnPrimary.style.backgroundColor = rgbStr(p);
+    previewOnPrimary.style.color = rgbStr(onP);
+    previewContainer.style.backgroundColor = rgbStr(container);
+    previewOnContainer.style.color = rgbStr(onContainer);
+
+    // 预览脉冲
+    previewCard.classList.remove('pulse');
+    void previewCard.offsetWidth;
+    previewCard.classList.add('pulse');
+  }
+
+  function applyColorScheme(color) {
+    return window.MaterialisUI.applyColorScheme(color);
+  }
+
+  function removeColorScheme() {
+    return applyColorScheme(window.MaterialisUI.defaultSeed);
+  }
+
+  function saveColorScheme(color) {
+    try {
+      if (color && isValidColor(color)) localStorage.setItem(STORAGE_KEY, color);
+      else localStorage.removeItem(STORAGE_KEY);
+    } catch (e) {}
+  }
+
+  function loadSavedColorScheme() {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved && isValidColor(saved)) {
+        applyColorScheme(saved);
+        nativePicker.value = saved;
+        hexInput.value = saved;
+        selectedColor = saved;
+        updatePresetSelected(saved);
+        updatePreview(saved);
+      }
+    } catch (e) {}
+  }
+
+  // 事件绑定
+  trigger.addEventListener('click', () => {
+    dialog.opened = true;
+    // 触发预设色入场动画
+    presetContainer.classList.remove('anim-ready');
+    void presetContainer.offsetWidth;
+    presetContainer.classList.add('anim-ready');
+  });
+
+  cancelBtn.addEventListener('click', () => { dialog.opened = false; });
+
+  nativePicker.addEventListener('input', () => {
+    selectedColor = nativePicker.value;
+    hexInput.value = selectedColor;
+    updatePresetSelected(selectedColor);
+    updatePreview(selectedColor);
+  });
+
+  hexInput.addEventListener('input', () => {
+    let v = hexInput.value.trim();
+    if (v && !v.startsWith('#')) v = '#' + v;
+    if (isValidColor(v)) {
+      selectedColor = v;
+      nativePicker.value = v;
+      updatePresetSelected(v);
+      updatePreview(v);
+    }
+  });
+
+  applyBtn.addEventListener('click', () => {
+    if (selectedColor && isValidColor(selectedColor)) {
+      applyColorScheme(selectedColor);
+      saveColorScheme(selectedColor);
+      window.MaterialisUI.notify({ message: '配色已应用', duration: 2000, icon: 'palette' });
+      dialog.opened = false;
+    } else {
+      window.MaterialisUI.notify({ message: '请输入有效的颜色值', duration: 2000, type: 'error' });
+    }
+  });
+
+  resetBtn.addEventListener('click', () => {
+    removeColorScheme();
+    saveColorScheme(null);
+    selectedColor = window.MaterialisUI.defaultSeed;
+    nativePicker.value = selectedColor;
+    hexInput.value = selectedColor;
+    updatePresetSelected('');
+    updatePreview(selectedColor);
+    window.MaterialisUI.notify({ message: '配色已重置', duration: 2000, icon: 'refresh' });
+  });
+
+  randomBtn.addEventListener('click', () => {
+    const c = '#' + Math.floor(Math.random() * 16777215).toString(16).padStart(6, '0');
+    selectedColor = c;
+    nativePicker.value = c;
+    hexInput.value = c;
+    updatePresetSelected(c);
+    updatePreview(c);
+  });
+
+  // 初始化
+  renderPresets();
+  loadSavedColorScheme();
+  updatePreview(selectedColor);
+});
+</script>
+
+<style>
+.dynamic-color-dialog {
+    width: 400px;
+    height: min(90vh, 720px);
+}
+
+.dynamic-color-dialog::part(popover) {
+    animation: colorPanelIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes colorPanelIn {
+    from { opacity: 0; transform: scale(0.94) translateY(-10px); }
+    to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.materialis-dialog-title {
+    text-align: center;
+    padding: 22px 24px 4px;
+    font-weight: 600;
+    font-size: 1.15rem;
+}
+
+.materialis-dialog-content {
+    padding: 12px 24px 8px;
+}
+
+.materialis-dialog-actions {
+    padding: 8px 24px 20px;
+    justify-content: flex-end;
+    gap: 12px;
+}
+
+.color-section {
+    margin-bottom: 14px;
+}
+
+.color-section:last-child {
+    margin-bottom: 0;
+}
+
+.section-label {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--s-color-on-surface-variant);
+    margin-bottom: 12px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.color-divider {
+    margin: 14px 0;
+}
+
+/* ===== 预设色网格 ===== */
+.preset-colors {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 10px;
+}
+
+.preset-item {
+    position: relative;
+    aspect-ratio: 1;
+    width: 100%;
+    height: auto;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    padding: 0;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+    opacity: 0;
+    transform: scale(0.5);
+    transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
+}
+
+.anim-ready .preset-item {
+    animation: presetIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+@keyframes presetIn {
+    to { opacity: 1; transform: scale(1); }
+}
+
+.preset-item:hover {
+    transform: translateY(-3px) scale(1.08);
+    box-shadow: 0 6px 14px rgba(0,0,0,0.14);
+}
+
+.preset-item.is-selected {
+    transform: scale(1.05);
+    box-shadow: 0 0 0 3px var(--s-color-primary), 0 4px 10px rgba(0,0,0,0.12);
+}
+
+.preset-check {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    color: #fff;
+    font-size: 20px !important;
+    opacity: 0;
+    transform: scale(0.3) rotate(-20deg);
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    filter: drop-shadow(0 1px 2px rgba(0,0,0,0.3));
+}
+
+.preset-item.is-selected .preset-check {
+    opacity: 1;
+    transform: scale(1) rotate(0);
+}
+
+/* ===== 自定义颜色行 ===== */
+.custom-row {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 10px;
+    align-items: center;
+}
+
+.native-color-picker {
+    width: 52px;
+    height: 44px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    background: transparent;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+    transition: transform 0.2s ease;
+}
+
+.native-color-picker:hover {
+    transform: translateY(-2px);
+}
+
+.native-color-picker::-webkit-color-swatch-wrapper { padding: 0; }
+.native-color-picker::-webkit-color-swatch {
+    border: 1px solid var(--s-color-outline-variant);
+    border-radius: 10px;
+}
+.native-color-picker::-moz-color-swatch {
+    border: 1px solid var(--s-color-outline-variant);
+    border-radius: 10px;
+}
+
+.color-hex-input {
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    --s-text-field-border-radius: 10px;
+    --s-text-field-padding-left: 12px;
+    --s-text-field-padding-right: 12px;
+    font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+    text-transform: lowercase;
+    box-sizing: border-box;
+}
+
+/* ===== 预览卡片 ===== */
+.color-preview-card {
+    background: var(--s-color-surface-container-low);
+    border-radius: 14px;
+    padding: 14px;
+    margin-top: 14px;
+    border: 1px solid color-mix(in srgb, var(--s-color-outline-variant) 30%, transparent);
+    transition: box-shadow 0.3s ease;
+}
+
+.color-preview-card.pulse {
+    animation: previewPulse 0.5s ease;
+}
+
+@keyframes previewPulse {
+    0%   { box-shadow: 0 0 0 0 color-mix(in srgb, var(--s-color-primary) 25%, transparent); }
+    60%  { box-shadow: 0 0 0 10px color-mix(in srgb, var(--s-color-primary) 0%, transparent); }
+    100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--s-color-primary) 0%, transparent); }
+}
+
+.preview-label {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--s-color-on-surface-variant);
+    margin-bottom: 10px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.preview-row {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.preview-row:last-child {
+    margin-bottom: 0;
+}
+
+.preview-swatch {
+    height: 38px;
+    border-radius: 10px;
+    transition: background-color 0.35s cubic-bezier(0.4,0,0.2,1), color 0.35s ease;
+}
+
+.preview-swatch-primary {
+    flex: 0 0 38px;
+    width: 38px;
+}
+
+.preview-swatch-on-primary {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 1rem;
+    letter-spacing: 0.08em;
+}
+
+.preview-swatch-container {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#preview-on-container {
+    font-size: 0.85rem;
+    font-weight: 500;
+    transition: color 0.35s ease;
+}
+
+/* 触发按钮 */
+.color-picker-icon {
+    color: var(--s-color-on-surface-variant);
+    transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), color 0.2s ease;
+}
+
+.color-picker-icon:hover {
+    color: var(--s-color-primary);
+    transform: rotate(-15deg) scale(1.08);
+}
+
+@media (max-width: 600px) {
+    .dynamic-color-dialog { width: 92vw; }
+    .preset-colors { gap: 8px; }
+    .materialis-dialog-content { padding: 12px 18px 8px; }
+}
+</style>
+
+
+
+<s-dialog id="display-mode-dialog" class="display-mode-dialog">
+    <div slot="title" class="materialis-dialog-title">显示模式</div>
+    <div slot="text" class="display-mode-options">
+        <s-button variant="tonal" class="display-mode-option" data-mode="light">
+            <material-icon slot="start" name="light_mode"></material-icon>
+            浅色
+        </s-button>
+        <s-button variant="tonal" class="display-mode-option" data-mode="dark">
+            <material-icon slot="start" name="dark_mode"></material-icon>
+            深色
+        </s-button>
+        <s-button variant="tonal" class="display-mode-option" data-mode="auto">
+            <material-icon slot="start" name="auto_mode"></material-icon>
+            跟随系统
+        </s-button>
+    </div>
+</s-dialog>
+
+<style>
+.appbar-title {
+    cursor: pointer;
+}
+
+.appbar-actions {
+    min-width: 0;
+}
+
+/* 移动端：强制折叠为单个 more_vert 菜单按钮 */
+/* s-nav-adaptive 因 flex-grow:1 占满空间不会自动 collapsed，
+   限制宽度后组件原生 ResizeWatcher 会触发 collapsed 状态，
+   隐藏所有 nav-adaptive-item 并显示 slot=toggle 里的按钮 */
+@media (max-width: 600px) {
+    .appbar-actions {
+        max-width: 40px;
+    }
+}
+
+.display-mode-dialog {
+    width: 320px;
+}
+
+.display-mode-options {
+    display: grid;
+    gap: 8px;
+}
+
+.display-mode-option {
+    display: flex;
+    justify-content: flex-start;
+    width: 100%;
+}
+</style>
+
+        <aside class="sidebar-content" id="site-sidebar" aria-label="站点导航" data-open="true">
+    
+    <div class="sidebar-user-card">
+        
+            <s-avatar class="sidebar-user-avatar">
+                <img class="nofancybox" src="/images/v.png" alt="y0uq1">
+            </s-avatar>
+        
+        
+            <div class="sidebar-user-name">y0uq1</div>
+        
+        
+            <div class="sidebar-user-slogen">早点死</div>
+        
+    </div>
+    
+
+    
+    <div class="sidebar-runtime" data-runtime-start="2026-12-31">
+        <material-icon name="history"></material-icon>
+        <div class="sidebar-runtime-text">
+            <span class="sidebar-runtime-label">已运行</span>
+            <span class="sidebar-runtime-value" data-runtime-value>…</span>
+        </div>
+    </div>
+    
+
+    <nav class="nav-list">
+        
+            
+                
+                <a
+                    class="nav-item"
+                    href="/"
+                    
+                >
+                    <material-icon name="home"></material-icon>
+                    <span>首页</span>
+                    <s-ripple></s-ripple>
+                </a>
+            
+                
+                <a
+                    class="nav-item"
+                    href="/diary/"
+                    
+                >
+                    <material-icon name="article"></material-icon>
+                    <span>文章归档</span>
+                    <s-ripple></s-ripple>
+                </a>
+            
+                
+                <a
+                    class="nav-item"
+                    href="/categories/"
+                    
+                >
+                    <material-icon name="category"></material-icon>
+                    <span>分类</span>
+                    <s-ripple></s-ripple>
+                </a>
+            
+                
+                <a
+                    class="nav-item"
+                    href="/tags/"
+                    
+                >
+                    <material-icon name="tag"></material-icon>
+                    <span>标签</span>
+                    <s-ripple></s-ripple>
+                </a>
+            
+                
+                <a
+                    class="nav-item"
+                    href="/about/"
+                    
+                >
+                    <material-icon name="person"></material-icon>
+                    <span>关于</span>
+                    <s-ripple></s-ripple>
+                </a>
+            
+        
+    </nav>
+</aside>
+<button class="sidebar-scrim" id="sidebar-scrim" type="button" aria-label="关闭导航"></button>
+
+
+        
+
+        
+
+        
+
+        
+
+        <main class="main">
+            <div class="page-transition-container">
+                <script defer src="/js/fancybox.js"></script>
+
+<style>
+.post-container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 40px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.post-card-wide {
+    width: 100%;
+    border-radius: 20px;
+    background-color: var(--s-color-surface-container-low);
+    box-shadow: none;
+}
+
+.post-card-comment {
+    width: 100%;
+    border-radius: 20px;
+    background-color: var(--s-color-surface-container-low);
+    box-shadow: none;
+    padding: 2.5rem;
+}
+
+.post-card-nav {
+    width: 100%;
+    border-radius: 20px;
+    background-color: var(--s-color-surface-container-low);
+    box-shadow: none;
+    padding: 2.5rem;
+}
+
+.markdown-section img,
+.article-content img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 1.2em auto;
+    object-fit: contain;
+    box-sizing: border-box;
+    border-radius: 12px;
+}
+
+.caption {
+  color: #444;
+  display: block;
+  font-size: 0.9em;
+  margin-top: 0.1em;
+  position: relative;
+  text-align: center;
+}
+
+.article-content {
+    color: var(--s-color-on-surface);
+    line-height: 1.8;
+    font-family: var(--materialis-font-family);
+    width: 100%;
+    overflow-wrap: break-word;
+}
+
+.article-content h1,
+.article-content h2,
+.article-content h3,
+.article-content h4,
+.article-content h5,
+.article-content h6 {
+    color: var(--s-color-primary);
+    margin-top: 1.5em;
+    margin-bottom: 1em;
+}
+
+.article-content p {
+    margin-bottom: 1.2em;
+}
+
+.article-content a {
+    color: var(--s-color-primary);
+    text-decoration: none;
+    border-bottom: 1px dashed var(--s-color-primary);
+}
+
+.article-content a:hover {
+    opacity: 0.8;
+}
+
+.article-content code {
+    background-color: var(--s-color-surface-container-high);
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-family: var(--materialis-font-family-mono);
+    word-break: break-word;
+}
+
+/* 代码块样式见文件末尾「macOS 风格代码块」部分（已重构） */
+
+.article-content pre {
+    background-color: var(--s-color-surface-container-high);
+    padding: 16px;
+    border-radius: 8px;
+    overflow-x: auto;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.article-content ul,
+.article-content ol {
+    padding-left: 32px;
+    margin-bottom: 16px;
+    width: 100%;
+}
+
+.article-content li {
+    margin-bottom: 8px;
+    word-break: break-word;
+}
+
+/* ===== 阅读进度条（MD3 风格） ===== */
+.reading-progress-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 3px;
+    width: 0%;
+    z-index: 9999;
+    background: linear-gradient(90deg,
+        var(--s-color-primary),
+        var(--s-color-tertiary));
+    border-radius: 0 3px 3px 0;
+    box-shadow: 0 0 8px color-mix(in srgb, var(--s-color-primary) 40%, transparent);
+    transition: width 0.1s linear;
+    pointer-events: none;
+}
+
+/* ===== 文章头部元信息 ===== */
+.post-meta-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    padding-bottom: 20px;
+    margin-bottom: 24px;
+    border-bottom: 1px solid color-mix(in srgb, var(--s-color-outline-variant) 60%, transparent);
+}
+
+.post-meta-chip {
+    height: 30px;
+    font-size: 0.8rem;
+    font-weight: 500;
+}
+
+.post-meta-chip material-icon {
+    font-size: 1.05rem;
+}
+
+.post-meta-chip.date-chip {
+    background: var(--s-color-primary-container) !important;
+    color: var(--s-color-on-primary-container) !important;
+}
+
+.post-meta-chip.cat-chip {
+    background: var(--s-color-secondary-container) !important;
+    color: var(--s-color-on-secondary-container) !important;
+}
+
+.post-meta-chip.read-chip {
+    background: var(--s-color-tertiary-container) !important;
+    color: var(--s-color-on-tertiary-container) !important;
+}
+
+.post-meta-tags {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.post-meta-tag-chip {
+    height: 28px;
+    font-size: 0.78rem;
+    background: var(--s-color-surface-container-high) !important;
+    color: var(--s-color-on-surface-variant) !important;
+}
+
+/* ===== 排版增强 ===== */
+
+/* 标题：左侧主色装饰条 */
+.article-content h1,
+.article-content h2,
+.article-content h3,
+.article-content h4 {
+    position: relative;
+    padding-left: 14px;
+    line-height: 1.4;
+}
+
+.article-content h1::before,
+.article-content h2::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.15em;
+    bottom: 0.15em;
+    width: 4px;
+    border-radius: 2px;
+    background: linear-gradient(180deg,
+        var(--s-color-primary),
+        var(--s-color-tertiary));
+}
+
+.article-content h3::before,
+.article-content h4::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.2em;
+    bottom: 0.2em;
+    width: 3px;
+    border-radius: 2px;
+    background: color-mix(in srgb, var(--s-color-primary) 50%, transparent);
+}
+
+/* 行内代码：主色调淡背景 */
+.article-content code {
+    background-color: color-mix(in srgb, var(--s-color-primary-container) 45%, transparent);
+    color: var(--s-color-on-primary-container);
+    padding: 2px 7px;
+    border-radius: 6px;
+    font-family: var(--materialis-font-family-mono);
+    word-break: break-word;
+    font-size: 0.875em;
+}
+
+/* 引用块：圆角 + 主色淡底 + 图标感 */
+.article-content blockquote {
+    position: relative;
+    border-left: 4px solid var(--s-color-primary);
+    border-radius: 12px;
+    padding: 14px 18px 14px 22px;
+    margin: 18px 0;
+    background-color: color-mix(in srgb, var(--s-color-primary-container) 35%, transparent);
+    color: var(--s-color-on-surface);
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.article-content blockquote p {
+    margin-bottom: 0;
+}
+
+/* 分隔线 */
+.article-content hr {
+    border: none;
+    height: 1px;
+    margin: 2em 0;
+    background: linear-gradient(90deg,
+        transparent,
+        color-mix(in srgb, var(--s-color-outline) 40%, transparent),
+        transparent);
+}
+
+/* 表格美化 */
+.article-content table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.5em 0;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    display: block;
+    overflow-x: auto;
+}
+
+.article-content thead {
+    background-color: var(--s-color-primary-container);
+    color: var(--s-color-on-primary-container);
+}
+
+.article-content th,
+.article-content td {
+    padding: 10px 14px;
+    text-align: left;
+    border-bottom: 1px solid color-mix(in srgb, var(--s-color-outline-variant) 60%, transparent);
+}
+
+.article-content tbody tr {
+    transition: background-color 0.15s ease;
+}
+
+.article-content tbody tr:nth-child(even) {
+    background-color: color-mix(in srgb, var(--s-color-surface-container) 50%, transparent);
+}
+
+.article-content tbody tr:hover {
+    background-color: var(--s-color-surface-container-high);
+}
+
+.article-content tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* 图片圆角 + 阴影 */
+.article-content img {
+    border-radius: 14px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s ease;
+}
+
+.article-content img:hover {
+    transform: scale(1.01);
+}
+
+/* 链接：下划线动画 */
+.article-content a {
+    color: var(--s-color-primary);
+    text-decoration: none;
+    border-bottom: 1px solid color-mix(in srgb, var(--s-color-primary) 40%, transparent);
+    transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.article-content a:hover {
+    color: var(--s-color-tertiary);
+    border-bottom-color: var(--s-color-tertiary);
+}
+
+.post-navigation {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 1rem 0;
+}
+
+.nav-button {
+    flex: 1;
+    text-align: center;
+    padding: 16px;
+    border-radius: 12px;
+    background-color: var(--s-color-surface-container);
+    color: var(--s-color-on-surface);
+    text-decoration: none;
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    box-sizing: border-box;
+}
+
+.nav-button:hover {
+    background-color: var(--s-color-surface-container-high);
+    transform: translateY(-2px);
+}
+
+.nav-button.disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.nav-button.disabled:hover {
+    background-color: var(--s-color-surface-container);
+    transform: none;
+}
+
+.nav-label {
+    font-size: 0.875rem;
+    color: var(--s-color-on-surface-variant);
+}
+
+.nav-title {
+    font-weight: 500;
+}
+
+/* 平板设备 */
+@media (max-width: 1024px) {
+    .post-container {
+        padding: 2rem 24px;
+        gap: 20px;
+    }
+    
+    .post-card-wide,
+    .post-card-comment,
+    .post-card-nav {
+        padding: 2rem;
+    }
+}
+
+/* 手机设备 */
+@media (max-width: 768px) {
+    .post-container {
+        padding: 24px 16px;
+        gap: 16px;
+    }
+    
+    .post-card-wide {
+        padding: 1.5rem;
+    }
+    
+    .post-card-comment,
+    .post-card-nav {
+        padding: 1.5rem;
+    }
+    
+    .post-navigation {
+        flex-direction: column;
+        gap: 12px;
+    }
+    
+    /* 移动端代码块 */
+    .mac-code-block {
+        margin: 1em 0;
+        border-radius: 8px;
+    }
+    
+    .mac-code-header {
+        padding: 8px 12px;
+    }
+    
+    .article-content .mac-code-block .gutter {
+        padding: 12px 8px 12px 12px;
+    }
+    
+    .article-content .mac-code-block .code,
+    .article-content .mac-code-block > .mac-code-body > pre {
+        padding: 12px;
+    }
+    
+    .article-content .mac-code-block .gutter pre,
+    .article-content .mac-code-block .code pre,
+    .article-content .mac-code-block > .mac-code-body > pre {
+        font-size: 0.8125rem;
+    }
+    
+    .article-content .mac-code-block pre::-webkit-scrollbar {
+        height: 6px;
+    }
+    
+    .article-content {
+        font-size: 0.9375rem;
+    }
+}
+
+/* 小屏手机 */
+@media (max-width: 480px) {
+    .post-container {
+        padding: 20px 12px;
+        gap: 12px;
+    }
+    
+    .post-card-wide,
+    .post-card-comment,
+    .post-card-nav {
+        padding: 1rem;
+        border-radius: 16px;
+    }
+    
+    .article-content .mac-code-block .gutter {
+        padding: 10px 8px 10px 10px;
+    }
+    
+    .article-content .mac-code-block .code,
+    .article-content .mac-code-block > .mac-code-body > pre {
+        padding: 10px;
+    }
+    
+    .article-content .mac-code-block .gutter pre,
+    .article-content .mac-code-block .code pre,
+    .article-content .mac-code-block > .mac-code-body > pre {
+        font-size: 0.75rem;
+    }
+    
+    .article-content ul,
+    .article-content ol {
+        padding-left: 24px;
+    }
+    
+    .mac-code-header {
+        padding: 6px 10px;
+    }
+    
+    .mac-code-dot {
+        width: 10px;
+        height: 10px;
+    }
+    
+    .mac-code-title {
+        font-size: 0.72rem;
+    }
+}
+
+/* =====================================================
+   macOS 风格代码块（重构版）
+   支持 Hexo highlight.js 输出的 figure.highlight 结构
+   ===================================================== */
+.mac-code-block {
+    margin: 1.6em 0;
+    border-radius: 12px;
+    overflow: hidden;
+    background: var(--s-color-surface-container-high);
+    border: 1px solid color-mix(in srgb, var(--s-color-outline) 12%, transparent);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06), 0 1px 3px rgba(0, 0, 0, 0.04);
+    position: relative;
+}
+
+.mac-code-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    background: var(--s-color-surface-container-highest);
+    border-bottom: 1px solid color-mix(in srgb, var(--s-color-outline-variant) 50%, transparent);
+    position: relative;
+}
+
+/* 三个交通灯圆点 */
+.mac-code-dots {
+    display: inline-flex;
+    gap: 7px;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.mac-code-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    display: inline-block;
+    box-shadow: inset 0 0 0 0.5px rgba(0, 0, 0, 0.12);
+}
+
+.mac-code-dot.red { background: #ff5f57; }
+.mac-code-dot.yellow { background: #febc2e; }
+.mac-code-dot.green { background: #28c840; }
+
+/* 居中语言标题 */
+.mac-code-title {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    color: var(--s-color-on-surface-variant);
+    font-family: var(--materialis-font-family);
+    max-width: 50%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    pointer-events: none;
+}
+
+/* 右侧操作按钮 */
+.mac-code-actions {
+    margin-left: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    flex-shrink: 0;
+}
+
+.mac-code-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border: none;
+    background: transparent;
+    border-radius: 8px;
+    color: var(--s-color-on-surface-variant);
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease;
+    padding: 0;
+}
+
+.mac-code-btn:hover {
+    background: var(--s-color-surface-container);
+    color: var(--s-color-primary);
+}
+
+.mac-code-btn.copied {
+    color: var(--s-color-success);
+}
+
+.mac-code-btn material-icon {
+    font-size: 18px;
+}
+
+/* 代码主体区 */
+.mac-code-body {
+    overflow: hidden;
+}
+
+/* 重置 article-content 通用表格样式对代码表格的干扰 */
+.article-content .mac-code-block figure {
+    margin: 0;
+}
+
+.article-content .mac-code-block table {
+    display: table;
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0;
+    border-radius: 0;
+    box-shadow: none;
+    background: transparent;
+}
+
+.article-content .mac-code-block table thead,
+.article-content .mac-code-block table th,
+.article-content .mac-code-block table td {
+    background: transparent;
+    color: inherit;
+    border-bottom: none;
+    padding: 0;
+}
+
+.article-content .mac-code-block tbody tr,
+.article-content .mac-code-block tbody tr:nth-child(even),
+.article-content .mac-code-block tbody tr:hover {
+    background: transparent;
+}
+
+/* 行号列 */
+.article-content .mac-code-block .gutter {
+    background: var(--s-color-surface-container);
+    border-right: 1px solid color-mix(in srgb, var(--s-color-outline-variant) 40%, transparent);
+    padding: 14px 8px 14px 14px;
+    text-align: right;
+    user-select: none;
+    vertical-align: top;
+    white-space: nowrap;
+}
+
+.article-content .mac-code-block .gutter pre {
+    background: transparent !important;
+    padding: 0 !important;
+    border-radius: 0 !important;
+    margin: 0;
+    color: var(--s-color-on-surface-variant);
+    opacity: 0.6;
+    font-family: var(--materialis-font-family-mono);
+    font-size: 0.875rem;
+    line-height: 1.6;
+}
+
+/* 代码列 */
+.article-content .mac-code-block .code {
+    padding: 14px 16px;
+    vertical-align: top;
+}
+
+.article-content .mac-code-block .code pre {
+    background: transparent !important;
+    padding: 0 !important;
+    border-radius: 0 !important;
+    margin: 0;
+    overflow-x: auto;
+    font-family: var(--materialis-font-family-mono);
+    font-size: 0.875rem;
+    line-height: 1.6;
+    color: var(--s-color-on-surface);
+}
+
+/* 裸 pre（未走 highlight.js 的代码）回退 */
+.article-content .mac-code-block > .mac-code-body > pre {
+    margin: 0;
+    padding: 14px 16px;
+    background: transparent !important;
+    border-radius: 0 !important;
+    overflow-x: auto;
+    font-family: var(--materialis-font-family-mono);
+    font-size: 0.875rem;
+    line-height: 1.6;
+    color: var(--s-color-on-surface);
+}
+
+/* 横向滚动条 */
+.article-content .mac-code-block pre {
+    scrollbar-width: thin;
+    scrollbar-color: var(--s-color-outline-variant) transparent;
+}
+
+.article-content .mac-code-block pre::-webkit-scrollbar {
+    height: 8px;
+}
+
+.article-content .mac-code-block pre::-webkit-scrollbar-thumb {
+    background: var(--s-color-outline-variant);
+    border-radius: 4px;
+}
+
+.article-content .mac-code-block pre::-webkit-scrollbar-thumb:hover {
+    background: var(--s-color-outline);
+}
+
+/* Hexo highlight 行标记 */
+.article-content .mac-code-block .marked-line {
+    background: color-mix(in srgb, var(--s-color-primary) 8%, transparent);
+    display: block;
+    margin: 0 -16px;
+    padding: 0 16px;
+}
+
+/* 折叠状态 */
+.mac-code-block.is-collapsed .mac-code-body {
+    display: none;
+}
+
+/* 代码块内链接不上色 */
+.article-content .mac-code-block a {
+    border-bottom: none;
+}
+
+/* =====================================================
+   Markdown 格式补全
+   ===================================================== */
+
+/* h5 / h6 */
+.article-content h5,
+.article-content h6 {
+    color: var(--s-color-primary);
+    margin-top: 1.2em;
+    margin-bottom: 0.6em;
+    font-weight: 500;
+}
+
+.article-content h5 { font-size: 1.05rem; }
+.article-content h6 { font-size: 0.95rem; opacity: 0.85; }
+
+/* 加粗 / 斜体 / 删除线 */
+.article-content strong {
+    font-weight: 600;
+    color: var(--s-color-on-surface);
+}
+
+.article-content em {
+    font-style: italic;
+}
+
+.article-content del {
+    opacity: 0.6;
+}
+
+/* 键盘按键 */
+.article-content kbd {
+    display: inline-block;
+    padding: 2px 7px;
+    font-family: var(--materialis-font-family-mono);
+    font-size: 0.8em;
+    line-height: 1.4;
+    color: var(--s-color-on-surface);
+    background: var(--s-color-surface-container-highest);
+    border: 1px solid color-mix(in srgb, var(--s-color-outline) 40%, transparent);
+    border-bottom-width: 2px;
+    border-radius: 6px;
+    box-shadow: 0 1px 0 rgba(0, 0, 0, 0.05);
+    vertical-align: middle;
+    margin: 0 2px;
+}
+
+/* 高亮标记 */
+.article-content mark {
+    background: var(--s-color-tertiary-container);
+    color: var(--s-color-on-tertiary-container);
+    padding: 1px 5px;
+    border-radius: 4px;
+}
+
+/* 上下标 */
+.article-content sup,
+.article-content sub {
+    font-size: 0.75em;
+    line-height: 0;
+    position: relative;
+    vertical-align: baseline;
+}
+
+.article-content sup { top: -0.5em; }
+.article-content sub { bottom: -0.25em; }
+
+/* 任务列表（GFM task list） */
+.article-content ul.contains-task-list,
+.article-content li.task-list-item {
+    list-style: none;
+}
+
+.article-content li.task-list-item {
+    padding-left: 0;
+    margin-left: -18px;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+}
+
+.article-content input[type="checkbox"].task-list-item-checkbox {
+    margin: 0.35em 0 0 0;
+    flex-shrink: 0;
+    accent-color: var(--s-color-primary);
+    width: 16px;
+    height: 16px;
+    cursor: default;
+}
+
+/* 嵌套列表缩进 */
+.article-content ul ul,
+.article-content ol ol,
+.article-content ul ol,
+.article-content ol ul {
+    margin: 6px 0 0 0;
+}
+
+/* 定义列表 */
+.article-content dl {
+    margin: 1em 0;
+    padding: 12px 18px;
+    background: color-mix(in srgb, var(--s-color-surface-container) 50%, transparent);
+    border-radius: 12px;
+}
+
+.article-content dt {
+    font-weight: 600;
+    color: var(--s-color-primary);
+    margin-top: 10px;
+}
+
+.article-content dt:first-child {
+    margin-top: 0;
+}
+
+.article-content dd {
+    margin: 4px 0 0 0;
+    padding-left: 16px;
+    color: var(--s-color-on-surface-variant);
+    line-height: 1.7;
+}
+
+/* 引用块内的列表 */
+.article-content blockquote ul,
+.article-content blockquote ol {
+    margin: 8px 0 0 0;
+}
+
+/* 图片标题 */
+.article-content .caption {
+    color: var(--s-color-on-surface-variant);
+    display: block;
+    font-size: 0.85em;
+    margin-top: 0.4em;
+    text-align: center;
+    opacity: 0.8;
+}
+
+/* 脚注 */
+.article-content .footnotes {
+    margin-top: 2em;
+    padding-top: 1em;
+    border-top: 1px solid color-mix(in srgb, var(--s-color-outline-variant) 60%, transparent);
+    font-size: 0.875em;
+    color: var(--s-color-on-surface-variant);
+}
+
+.article-content .footnote-ref a,
+.article-content .footnote a {
+    border-bottom: none;
+}
+
+/* ===== 阅读优先的文章布局 ===== */
+.post-layout {
+    padding-bottom: clamp(48px, 8vw, 96px);
+}
+
+/* 页面转场容器默认使用 overflow:hidden，会阻断文章目录的 sticky 吸附。 */
+.post-transition-container {
+    height: auto;
+    overflow: visible;
+}
+
+.post-layout .post-hero {
+    width: 100%;
+    margin: 0 0 12px;
+}
+
+.post-banner-row {
+    display: block;
+}
+
+.post-banner-col {
+    min-width: 0;
+}
+
+.post-container {
+    max-width: 1180px;
+    padding: 20px;
+    gap: 24px;
+}
+
+.post-reading-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 220px;
+    align-items: start;
+    gap: 24px;
+}
+
+.post-reading-column {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.post-card-wide,
+.post-card-related,
+.post-card-nav,
+.post-card-comment {
+    box-sizing: border-box;
+    border: 1px solid color-mix(in srgb, var(--s-color-outline-variant) 64%, transparent);
+}
+
+.post-card-wide {
+    padding: clamp(24px, 5vw, 56px);
+    border-radius: 28px;
+    background: var(--s-color-surface);
+}
+
+/* ===== 相关文章推荐 ===== */
+.post-card-related {
+    width: 100%;
+    padding: 28px;
+    border-radius: 24px;
+    background: var(--s-color-surface-container-low);
+}
+
+.post-related-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+.post-related-header material-icon {
+    font-size: 1.4rem;
+    color: var(--s-color-primary);
+}
+
+.post-related-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 12px;
+}
+
+.post-related-item {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 16px 18px;
+    border-radius: 16px;
+    background: var(--s-color-surface-container-high);
+    color: var(--s-color-on-surface);
+    text-decoration: none;
+    border: 1px solid color-mix(in srgb, var(--s-color-outline-variant) 45%, transparent);
+    transition: transform 0.3s cubic-bezier(0.2, 0, 0, 1),
+                border-color 0.3s ease,
+                background-color 0.3s ease;
+}
+
+.post-related-item:hover {
+    transform: translateY(-3px);
+    border-color: color-mix(in srgb, var(--s-color-primary) 40%, transparent);
+    background: var(--s-color-surface-container-highest);
+}
+
+.post-related-item-title {
+    font-size: 0.95rem;
+    font-weight: 550;
+    line-height: 1.45;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    transition: color 0.3s ease;
+}
+
+.post-related-item:hover .post-related-item-title {
+    color: var(--s-color-primary);
+}
+
+.post-related-item-meta {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.78rem;
+    opacity: 0.68;
+    font-variant-numeric: tabular-nums;
+}
+
+.post-related-item-meta material-icon {
+    font-size: 0.9rem;
+}
+
+@media (max-width: 480px) {
+    .post-card-related {
+        padding: 20px 16px;
+    }
+    .post-related-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.post-toc-rail {
+    min-width: 0;
+    position: sticky;
+    top: 80px;
+    align-self: start;
+}
+
+.post-toc-rail-panel {
+    display: flex;
+    flex-direction: column;
+    max-height: calc(100vh - 112px);
+    padding: 18px 10px 14px;
+    box-sizing: border-box;
+    border: 1px solid color-mix(in srgb, var(--s-color-outline-variant) 64%, transparent);
+    border-radius: 24px;
+    background: var(--s-color-surface-container-low);
+}
+
+.post-toc-rail-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 10px 12px;
+    color: var(--s-color-on-surface);
+    font-size: 0.95rem;
+    font-weight: 650;
+}
+
+.post-toc-rail-title material-icon {
+    color: var(--s-color-primary);
+    font-size: 20px;
+}
+
+.post-toc-rail-container {
+    min-height: 96px;
+    padding: 0;
+}
+
+.post-toc-rail-container .toc-link {
+    padding: 7px 9px;
+    font-size: 0.84rem;
+}
+
+.post-toc-rail-count {
+    padding: 10px 10px 0;
+    color: var(--s-color-on-surface-variant);
+    font-size: 0.75rem;
+}
+
+.post-card-wide > div {
+    width: 100%;
+}
+
+.post-card-wide .article-content {
+    max-width: 760px;
+    margin: 0 auto;
+    font-size: 1.05rem;
+    line-height: 1.85;
+}
+
+.post-card-nav,
+.post-card-comment {
+    width: 100%;
+    margin-inline: 0;
+    border-radius: 24px;
+    background: var(--s-color-surface-container-low);
+}
+
+.post-card-nav {
+    padding: clamp(18px, 3vw, 28px);
+}
+
+.post-card-comment {
+    padding: clamp(22px, 4vw, 40px);
+}
+
+.post-card-comment > div {
+    width: 100%;
+}
+
+.post-card-comment materialis-typography {
+    display: block;
+    margin-bottom: 24px !important;
+    text-align: left !important;
+}
+
+@media (max-width: 768px) {
+    .post-container {
+        padding: 12px 16px;
+        gap: 16px;
+    }
+
+    .post-card-wide {
+        padding: 24px 20px;
+        border-radius: 24px;
+    }
+
+    .post-card-wide .article-content {
+        font-size: 1rem;
+        line-height: 1.8;
+    }
+
+    .post-card-nav,
+    .post-card-comment {
+        border-radius: 20px;
+    }
+}
+
+@media (max-width: 1179px) {
+    .post-reading-grid {
+        display: block;
+    }
+
+    .post-toc-rail {
+        display: none;
+    }
+}
+</style>
+
+
+
+<!-- 阅读进度条 -->
+<div class="reading-progress-bar" id="reading-progress-bar"></div>
+
+<section class="layout-main post-layout">
+    <div class="post-container">
+        <div class="post-banner-row">
+            <div class="post-banner-col">
+                
+
+<section class="post-hero post-hero--tonal"
+         aria-labelledby="post-hero-title">
+    
+
+    <div class="post-hero__content">
+        <h1 class="post-hero__title" id="post-hero-title">image</h1>
+
+        <div class="post-banner-meta" aria-label="文章信息">
+            <s-chip readonly class="post-banner-chip post-banner-chip-date" variant="assist">
+                <material-icon name="calendar_today" slot="start"></material-icon>
+                2026-12-31
+            </s-chip>
+
+            
+
+            
+
+            
+                <s-chip readonly class="post-banner-chip post-banner-chip-readtime" variant="assist"
+                        title="">
+                    <material-icon name="schedule" slot="start"></material-icon>
+                    约 1 分钟
+                </s-chip>
+            
+
+            
+        </div>
+    </div>
+</section>
+
+
+
+            </div>
+        </div>
+        <div class="post-reading-grid">
+            <div class="post-reading-column">
+                <!-- 内容卡片 -->
+                <s-card readonly variant="filled" class="post-card-wide">
+                    <div>
+                        
+                        <!-- AI 摘要 -->
+                        
+
+
+                        <div class="article-content">
+                            
+                        </div>
+                        
+                    </div>
+                </s-card>
+
+                <!-- 点赞:以 Twikoo 评论形式存储在隐藏路径下 -->
+                
+
+
+
+                <!-- 互动区:表情点赞 + 赞赏 -->
+                
+
+
+
+
+                <!-- 相关文章推荐 -->
+                
+                <s-card readonly variant="filled" class="post-card-related">
+                    <div class="post-related-header">
+                        <material-icon name="auto_stories"></material-icon>
+                        <materialis-typography variant="h6" style="color: var(--s-color-on-surface); font-weight: 600;">
+                            相关文章
+                        </materialis-typography>
+                    </div>
+                    <div class="post-related-grid">
+                        
+                            <a href="/2026/12/31/zako/" class="post-related-item">
+                                <div class="post-related-item-title">欢迎来到我的网站喵~</div>
+                                <div class="post-related-item-meta">
+                                    <material-icon name="calendar_today"></material-icon>
+                                    2026-12-31
+                                </div>
+                            </a>
+                        
+                    </div>
+                </s-card>
+                
+
+                <!-- 上一篇/下一篇导航 -->
+                <s-card readonly variant="filled" class="post-card-nav">
+                    <div>
+                        <div class="post-navigation">
+                            
+                                <a class="nav-button disabled">
+                                    <span class="nav-label">上一篇</span>
+                                    <span class="nav-title">没有了</span>
+                                </a>
+                            
+
+                            
+                                <a class="nav-button disabled">
+                                    <span class="nav-label">下一篇</span>
+                                    <span class="nav-title">没有了</span>
+                                </a>
+                            
+                        </div>
+                    </div>
+                </s-card>
+
+                <!-- 评论卡片 -->
+                <s-card readonly variant="filled" class="post-card-comment">
+                    <div>
+                        <materialis-typography variant="h5" style="color: var(--s-color-primary);">
+                            评论
+                        </materialis-typography>
+                        
+                            
+                                
+
+<div class="giscus-wrap">
+    <script src="https://giscus.app/client.js"
+        data-repo="y0uq1/y0uq1"
+        data-repo-id="R_kgDOWitrNw"
+        data-category="General"
+        data-category-id="DIC_kwDOWitrN84DO1xd"
+        data-mapping="pathname"
+        data-strict="0"
+        data-reactions-enabled="0"
+        data-emit-metadata="0"
+        data-input-position="bottom"
+        data-theme="preferred_color_scheme"
+        data-lang="zh-CN"
+        crossorigin="anonymous"
+        async>
+    </script>
+</div>
+
+<script>
+(function () {
+    'use strict';
+
+    var CONFIG_THEME = 'preferred_color_scheme';
+
+    // 解析当前应使用的 giscus 主题
+    function resolveTheme() {
+        if (CONFIG_THEME) return null; // 用户自定义了固定主题,不做同步
+        var mode = 'auto';
+        try { mode = localStorage.getItem('displayMode') || 'auto'; } catch (error) {}
+        if (mode === 'auto') {
+            mode = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        return mode === 'dark' ? 'dark' : 'light';
+    }
+
+    // 向 giscus iframe 发送主题更新
+    function applyTheme(theme) {
+        if (!theme) return;
+        var iframe = document.querySelector('iframe.giscus-frame');
+        if (!iframe || !iframe.contentWindow) return;
+        iframe.contentWindow.postMessage(
+            { giscus: { setConfig: { theme: theme } } },
+            'https://giscus.app'
+        );
+    }
+
+    // 主题切换时同步
+    document.addEventListener('materialis:themechange', function (event) {
+        var mode = event.detail && event.detail.mode;
+        if (!mode) return;
+        if (mode === 'auto') {
+            mode = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        applyTheme(mode === 'dark' ? 'dark' : 'light');
+    });
+
+    // 系统主题变化时(跟随系统模式)
+    if (window.matchMedia) {
+        var mq = window.matchMedia('(prefers-color-scheme: dark)');
+        var onSystemChange = function () {
+            var mode = 'auto';
+            try { mode = localStorage.getItem('displayMode') || 'auto'; } catch (error) {}
+            if (mode === 'auto') applyTheme(resolveTheme());
+        };
+        if (mq.addEventListener) mq.addEventListener('change', onSystemChange);
+        else if (mq.addListener) mq.addListener(onSystemChange);
+    }
+
+    // giscus 加载完成后同步一次当前主题
+    window.addEventListener('message', function (event) {
+        if (event.origin !== 'https://giscus.app') return;
+        if (!event.data || !event.data.giscus) return;
+        applyTheme(resolveTheme());
+    });
+
+    document.addEventListener('DOMContentLoaded', function () {
+        setTimeout(function () { applyTheme(resolveTheme()); }, 800);
+    });
+    document.addEventListener('materialis:commentsloaded', function () {
+        applyTheme(resolveTheme());
+    });
+})();
+</script>
+
+
+                            
+                        
+                    </div>
+                </s-card>
+            </div>
+
+            <aside class="post-toc-rail" aria-label="文章目录">
+                <div class="post-toc-rail-panel">
+                    <div class="post-toc-rail-title">
+                        <material-icon name="menu_book"></material-icon>
+                        <span>目录</span>
+                    </div>
+                    <div id="post-toc-rail-container" class="toc-container post-toc-rail-container">
+                        <div class="toc-placeholder">
+                            <material-icon name="menu_book"></material-icon>
+                            <div class="toc-placeholder-text">正在解析标题…</div>
+                        </div>
+                    </div>
+                    <div id="post-toc-rail-count" class="post-toc-rail-count"></div>
+                </div>
+            </aside>
+        </div>
+    </div>
+</section>
+
+<!-- macOS 风格代码块（外部脚本，defer 延迟加载） -->
+<script defer src="/js/post-codeblock.js"></script>
+
+<script>
+// 阅读进度条（使用 requestAnimationFrame 节流，性能友好）
+(function () {
+    var progressBar = document.getElementById('reading-progress-bar');
+    if (!progressBar) return;
+
+    var ticking = false;
+
+    function update() {
+        var scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+        var docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        var progress = docHeight > 0 ? (scrollTop / docHeight) : 0;
+        if (progress < 0) progress = 0;
+        if (progress > 1) progress = 1;
+
+        progressBar.style.width = (progress * 100) + '%';
+
+        ticking = false;
+    }
+
+    function onScroll() {
+        if (!ticking) {
+            window.requestAnimationFrame(update);
+            ticking = true;
+        }
+    }
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    update();
+})();
+</script>
+
+
+<script>
+window.READING_POSITION_CONFIG = {
+    enable: true,
+    pageId: 'images/index.html',
+    autoScroll: false,
+    label: '继续阅读'
+};
+</script>
+<script defer src="/js/widgets/reading-position.js"></script>
+
+
+            </div>
+        </main>
+
+        <s-fab class="back-to-top-fab" id="back-to-top-fab" variant="primary" size="small" aria-label="回到顶部">
+            <material-icon name="arrow_upward"></material-icon>
+        </s-fab>
+
+        
+<s-divider class="footer-divider"></s-divider>
+<footer class="site-footer">
+  <div class="footer-content">
+    
+    <!-- 主要信息区域 -->
+    <div class="footer-main">
+      <!-- 版权信息 -->
+      <div class="copyright">
+        <s-chip readonly variant="assist" class="footer-chip">
+          <material-icon name="copyright" slot="start"></material-icon>
+          &copy; 2026 
+          <a href="/" class="site-link">玫瑰的葬礼</a>
+          
+            · 保留所有权利
+          
+        </s-chip>
+      </div>
+
+      <div class="theme">
+        <s-chip readonly variant="assist" class="footer-chip">
+          <material-icon name="code" slot="start"></material-icon>
+          <a target="_blank" rel="noopener" href="https://github.com/can1425/materialis" class="site-link">Materialis</a>
+        </s-chip>
+      </div>
+
+      <!-- 备案信息 -->
+      
+
+
+
+      <!-- 自定义徽章 -->
+      
+    </div>
+
+  </div>
+</footer>
+
+<style>
+/* 强制底部布局 */
+.site-footer {
+  background: var(--s-color-surface);
+  border-top: 1px solid var(--s-color-outline-variant);
+  margin-top: auto !important;
+  width: 100%;
+  flex-shrink: 0;
+}
+
+.footer-divider {
+  display: block;
+  width: auto;
+}
+
+@media screen and (min-width: 840px) {
+  .site-footer,
+  .footer-divider {
+    margin-left: 312px;
+    transition: margin-left 0.25s var(--s-motion-easing-standard);
+  }
+
+  .site-footer {
+    width: auto;
+  }
+
+  body:not(.sidebar-is-open) .site-footer,
+  body:not(.sidebar-is-open) .footer-divider {
+    margin-left: 0;
+  }
+
+  body:not(.sidebar-is-open) .site-footer {
+    width: auto;
+  }
+}
+
+@media screen and (min-width: 1180px) {
+  body.sidebar-is-open .post-footer,
+  body.sidebar-is-open .post-footer-divider {
+    margin-left: calc(312px + max(20px, calc(50% - 746px)));
+    width: min(calc(100% - 596px), 936px);
+  }
+
+  body:not(.sidebar-is-open) .post-footer,
+  body:not(.sidebar-is-open) .post-footer-divider {
+    margin-left: max(20px, calc(50% - 590px));
+    width: min(calc(100% - 284px), 936px);
+  }
+}
+
+.footer-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1.5rem 1rem;
+}
+
+/* 主要信息区域 */
+.footer-main {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+/* Chip 通用样式 */
+.footer-chip {
+  height: 32px;
+  background: var(--s-color-surface-container);
+  color: var(--s-color-on-surface-variant);
+  transition: all 0.3s ease;
+  font-family: var(--materialis-font-family);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.footer-chip:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* 版权信息 Chip */
+.copyright .footer-chip {
+  background: var(--s-color-primary-container);
+  color: var(--s-color-on-primary-container);
+}
+
+/* 备案信息 Chip */
+.beian-chip {
+  background: var(--s-color-secondary-container);
+  color: var(--s-color-on-secondary-container);
+}
+
+/* 主题信息 Chip */
+.theme-info .footer-chip {
+  color: var(--s-color-primary);
+}
+
+.footer-chip-link,
+.footer-chip-wrap {
+  display: inline-flex;
+  color: inherit;
+  text-decoration: none;
+}
+
+/* 链接样式 */
+.site-link {
+  color: inherit;
+  text-decoration: none;
+  font-weight: 500;
+  margin: 0 2px;
+  vertical-align: middle;
+}
+
+.site-link:hover {
+  text-decoration: underline;
+}
+
+.tech-link {
+  color: inherit;
+  text-decoration: none;
+  font-weight: 500;
+  margin: 0 2px;
+  vertical-align: middle;
+}
+
+.tech-link:hover {
+  text-decoration: underline;
+}
+
+/* 备案信息 */
+.beian-info {
+  display: flex;
+  gap: 0.5rem;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 自定义徽章 */
+.custom-badges {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.custom-badge {
+  cursor: pointer;
+}
+
+/* 响应式设计 */
+@media (max-width: 1024px) {
+  .footer-main {
+    justify-content: center;
+    gap: 1rem;
+  }
+  
+  .custom-badges {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 768px) {
+  .footer-content {
+    padding: 1rem;
+  }
+  
+  .footer-main {
+    flex-direction: column;
+    text-align: center;
+    gap: 0.75rem;
+  }
+  
+  .custom-badges {
+    justify-content: center;
+  }
+  
+  .beian-info {
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .footer-chip {
+    text-align: center;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .footer-content {
+    padding: 0.75rem;
+  }
+  
+  .footer-chip {
+    height: 28px;
+    font-size: 0.875rem;
+  }
+  
+  .custom-badges,
+  .beian-info {
+    width: 100%;
+  }
+}
+</style>
+
+        
+
+
+        
+
+        
+
+        
+    </s-page>
+
+    <script type="module" src="/js/loading.js"></script>
+    <script defer src="/js/widgets/appbar.js"></script>
+    
+    <script defer src="/js/widgets/site-runtime.js"></script>
+    
+    
+    <script>
+    (function () {
+        if (!('serviceWorker' in navigator)) return;
+        window.addEventListener('load', function () {
+            navigator.serviceWorker.register('/sw.js').catch(function (error) {
+                console.warn('Service Worker 注册失败:', error);
+            });
+        });
+    })();
+    </script>
+    
+    
+    
+    <script>
+    window.CLICK_EFFECT_CONFIG = {
+        enable: true,
+        mode: 'ripple',
+        size: 120,
+        color: ''
+    };
+    </script>
+    <script defer src="/js/widgets/click-effect.js"></script>
+        <script defer src="/js/page-transition.js"></script>
+    <script>
+    (function () {
+        var fab = document.getElementById('back-to-top-fab');
+        if (!fab) return;
+        var ticking = false;
+        function update() {
+            var scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+            fab.classList.toggle('is-visible', scrollTop > 300);
+            ticking = false;
+        }
+        window.addEventListener('scroll', function () {
+            if (!ticking) { window.requestAnimationFrame(update); ticking = true; }
+        }, { passive: true });
+        fab.addEventListener('click', function () {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+        update();
+    })();
+
+    // ===== 阅读进度条 =====
+    (function () {
+        var fill = document.getElementById('reading-progress-fill');
+        if (!fill) return;
+        var ticking = false;
+
+        function updateProgress() {
+            var scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+            var scrollHeight = document.documentElement.scrollHeight - window.innerHeight;
+            var progress = scrollHeight > 0 ? (scrollTop / scrollHeight) * 100 : 0;
+            progress = Math.max(0, Math.min(100, progress));
+            fill.style.width = progress + '%';
+            ticking = false;
+        }
+
+        window.addEventListener('scroll', function () {
+            if (!ticking) { window.requestAnimationFrame(updateProgress); ticking = true; }
+        }, { passive: true });
+        window.addEventListener('resize', function () {
+            if (!ticking) { window.requestAnimationFrame(updateProgress); ticking = true; }
+        }, { passive: true });
+        updateProgress();
+    })();
+    </script>
+
+    
+
+    
+    <script>
+    (function () {
+        var today = new Date();
+        var todayStr = (today.getMonth() + 1) + '.' + today.getDate();
+        var memorialDays = (JSON.parse('["7.7","9.18","12.13"]') || [])
+            .map(function (d) { return String(d).trim(); });
+        if (memorialDays.indexOf(todayStr) !== -1) document.documentElement.classList.add('memorial-day');
+    })();
+    </script>
+    
+
+    <script>
+    console.log(`
+███╗   ███╗ █████╗ ████████╗███████╗██████╗ ██╗ █████╗ ██╗     ██╗███████╗
+████╗ ████║██╔══██╗╚══██╔══╝██╔════╝██╔══██╗██║██╔══██╗██║     ██║██╔════╝
+██╔████╔██║███████║   ██║   █████╗  ██████╔╝██║███████║██║     ██║███████╗
+██║╚██╔╝██║██╔══██║   ██║   ██╔══╝  ██╔══██╗██║██╔══██║██║     ██║╚════██║
+██║ ╚═╝ ██║██║  ██║   ██║   ███████╗██║  ██║██║██║  ██║███████╗██║███████║
+╚═╝     ╚═╝╚═╝  ╚═╝   ╚═╝   ╚══════╝╚═╝  ╚═╝╚═╝╚═╝  ╚═╝╚══════╝╚═╝╚══════╝
+`);
+
+    // ===== KaTeX 数学渲染（按需加载） =====
+    (function () {
+        var inlines = document.querySelectorAll('.katex-inline');
+        var blocks  = document.querySelectorAll('.katex-block');
+        if (inlines.length === 0 && blocks.length === 0) return;
+
+        var script = document.createElement('script');
+        script.src = 'https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js';
+        script.onload = function () {
+            // 渲染行内公式
+            for (var i = 0; i < inlines.length; i++) {
+                var el = inlines[i];
+                var tex = el.textContent || el.innerText;
+                try {
+                    katex.render(tex, el, { throwOnError: false, displayMode: false });
+                } catch (e) {
+                    el.textContent = tex;
+                }
+            }
+            // 渲染块级公式
+            for (var j = 0; j < blocks.length; j++) {
+                var el2 = blocks[j];
+                var tex2 = el2.textContent || el2.innerText;
+                try {
+                    katex.render(tex2, el2, { throwOnError: false, displayMode: true });
+                } catch (e) {
+                    el2.textContent = tex2;
+                }
+            }
+        };
+        document.head.appendChild(script);
+    })();
+    </script>
+</body>
+</html>
