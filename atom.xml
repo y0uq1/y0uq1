@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <author>
+    <name>y0uq1</name>
+  </author>
+  <generator uri="https://hexo.io/">Hexo</generator>
+  <id>http://example.com/</id>
+  <link href="http://example.com/" rel="alternate"/>
+  <link href="http://example.com/atom.xml" rel="self"/>
+  <rights>All rights reserved 2026, y0uq1</rights>
+  <subtitle>一个简简单单的个人博客</subtitle>
+  <title>玫瑰的葬礼</title>
+  <updated>2026-12-31T12:24:06.104Z</updated>
+  <entry>
+    <author>
+      <name>y0uq1</name>
+    </author>
+    <content>
+      <![CDATA[<h1 id="欢迎来到我的网站喵"><a href="#欢迎来到我的网站喵" class="headerlink" title="欢迎来到我的网站喵~"></a>欢迎来到我的网站喵~</h1>]]>
+    </content>
+    <id>http://example.com/2026/12/31/zako/</id>
+    <link href="http://example.com/2026/12/31/zako/"/>
+    <published>2026-12-31T12:19:43.000Z</published>
+    <summary>
+      <![CDATA[<h1 id="欢迎来到我的网站喵"><a href="#欢迎来到我的网站喵" class="headerlink" title="欢迎来到我的网站喵~"></a>欢迎来到我的网站喵~</h1>]]>
+    </summary>
+    <title>欢迎来到我的网站喵~</title>
+    <updated>2026-12-31T12:24:06.104Z</updated>
+  </entry>
+</feed>
